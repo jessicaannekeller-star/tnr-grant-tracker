@@ -19,6 +19,11 @@ const FIT_LABELS = {
   partial: "TNR as part of a bigger program",
   review: "Newly found, not yet reviewed",
 };
+const FOCUS_LABELS = {
+  tnr: "TNR and community cats", "spay-neuter": "Spay/neuter", medical: "Medical care and equipment",
+  adoption: "Adoption programs", dogs: "Dogs", "shelter-operations": "Shelter operations",
+  capital: "Buildings and big purchases",
+};
 const ELIGIBLE_LABELS = {
   nonprofit: "501(c)(3) nonprofits", municipal: "Cities, counties, shelters",
   rescue: "Rescues", clinic: "Spay/neuter clinics", tribal: "Tribal authorities",
@@ -47,6 +52,7 @@ function amountText(g) {
   if (g.amount_min) return `From ${money(g.amount_min)}`;
   return "";
 }
+const FIT_LABEL_SHORT = (f) => FOCUS_LABELS[f] || f;
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function countdown(g) {
@@ -308,10 +314,12 @@ function filtered(data) {
     if (!tab.match(g)) return false;
     if (state.region === "__national" && g.region !== "National") return false;
     if (state.region && state.region !== "__national" && g.region !== state.region) return false;
-    if (state.fit && g.tnr_fit !== state.fit) return false;
+    if (state.fit === "review" && g.tnr_fit !== "review") return false;
+    if (state.fit && state.fit !== "review" && !(g.focus || []).includes(state.fit)) return false;
     if (state.amount && !((g.amount_max || g.amount_min || 0) >= state.amount)) return false;
     if (q) {
-      const hay = [g.title, g.funder, g.region, g.notes, g.amount_note, ...(g.criteria || [])].join(" ").toLowerCase();
+      const hay = [g.title, g.funder, g.region, g.notes, g.amount_note, ...(g.criteria || []),
+        ...(g.focus || []).map(FIT_LABEL_SHORT)].join(" ").toLowerCase();
       if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
     }
     return true;
@@ -369,6 +377,7 @@ function renderRow(g) {
   fact(dl, "Opens", g.open_date ? fmtDate(g.open_date) + (g.dates_estimated ? " (est.)" : "") : g.rolling ? "Year-round" : "Not announced");
   fact(dl, "Closes", g.close_date ? fmtDate(g.close_date) + (g.dates_estimated ? " (est.)" : "") : g.rolling ? "No deadline" : "Not announced");
   fact(dl, "Award", amt || "Varies");
+  fact(dl, "Pays for", (g.focus || []).map((f) => FIT_LABEL_SHORT(f)).join("; "));
   fact(dl, "TNR fit", FIT_LABELS[g.tnr_fit]);
   fact(dl, "Open to", (g.eligible || []).map((e) => ELIGIBLE_LABELS[e] || e).join("; "));
   fact(dl, "Last verified", g.verified ? fmtDate(g.verified) : g.first_seen ? `Found ${fmtDate(g.first_seen)}` : "");
