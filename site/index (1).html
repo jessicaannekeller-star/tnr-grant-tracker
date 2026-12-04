@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicagoland TNR Grant Tracker</title>
+<meta name="description" content="Grants for TNR and community cat groups in Chicago and the suburbs: local, Illinois and national programs. Updated every day.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 28 L9 4 L16 12 L23 4 L28 28 Z' fill='%231E3B33'/%3E%3Cpath d='M9 4 L4 9 L5 4 Z' fill='%23E9EEE8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#browse">Skip to the grant list</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 L9 4 L16 12 L23 4 L28 28 Z"/><path class="tip" d="M9 4 L4 9 L5 4 Z"/></svg>
+      TNR Grant Tracker
+    </a>
+    <nav class="top-links" aria-label="Site">
+      <a href="grants.ics" id="cal-link">Subscribe to deadlines</a>
+      <a href="#" id="suggest-link" target="_blank" rel="noopener">Suggest a grant</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">Money for fixing Chicagoland's community cats.</h1>
+      <p class="lede">Grants for trap-neuter-return and community cat groups in Chicago and the suburbs: Will, Cook, DuPage and Lake County programs, plus national grants open to shelters anywhere. Checked against funder pages every morning.</p>
+      <p class="tally" id="tally"></p>
+    </div>
+    <div class="tag-holder" id="next-tag" aria-live="polite"></div>
+  </section>
+
+  <section class="alerts wrap" id="alerts" hidden aria-labelledby="alerts-title">
+    <h2 id="alerts-title">Funder pages that changed recently</h2>
+    <p class="muted">A change often means a new cycle was posted. Open the page to check the dates.</p>
+    <ul id="alert-list"></ul>
+  </section>
+
+  <section class="timeline-section wrap" aria-labelledby="tl-title">
+    <div class="section-head">
+      <h2 id="tl-title">Application windows</h2>
+      <p class="muted">Three months back to nine months ahead. Hatched bars are estimates based on past cycles.</p>
+    </div>
+    <div class="timeline" id="timeline" role="img" aria-label="Timeline of grant application windows"></div>
+  </section>
+
+  <section class="browse wrap" id="browse" aria-labelledby="browse-title">
+    <h2 id="browse-title" class="visually-hidden">Browse grants</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+
+    <div class="filters" role="search">
+      <label class="f-search">
+        <span>Search</span>
+        <input type="search" id="q" placeholder="Funder, program, state, keyword" autocomplete="off">
+      </label>
+      <label>
+        <span>Where</span>
+        <select id="region"><option value="">Anywhere</option></select>
+      </label>
+      <label>
+        <span>TNR fit</span>
+        <select id="fit">
+          <option value="">Any</option>
+          <option value="direct">Built for community cats</option>
+          <option value="eligible">TNR is eligible</option>
+          <option value="partial">TNR as part of a bigger program</option>
+          <option value="review">Newly found, not yet reviewed</option>
+        </select>
+      </label>
+      <label>
+        <span>Award at least</span>
+        <select id="amount">
+          <option value="0">Any amount</option>
+          <option value="5000">$5,000</option>
+          <option value="10000">$10,000</option>
+          <option value="50000">$50,000</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <ol class="grant-list" id="list"></ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <h2>How this stays current</h2>
+      <p>Every morning a Python job searches Grants.gov for federal spay/neuter funding, checks each funder's page for changes, and recalculates which windows are open. Grants marked "Estimated" are projected from earlier cycles until the funder announces dates.</p>
+      <p>Always confirm details on the funder's page before you apply.</p>
+    </div>
+    <div>
+      <h2>Pages checked daily</h2>
+      <ul class="sources" id="sources"></ul>
+    </div>
+  </div>
+  <p class="wrap stamp" id="stamp"></p>
+</footer>
+
+<template id="row-tpl">
+  <li class="grant">
+    <button class="grant-head" aria-expanded="false">
+      <span class="when"><span class="when-day"></span><span class="when-mon"></span><span class="when-cap"></span></span>
+      <span class="what">
+        <span class="g-title"></span>
+        <span class="g-meta"></span>
+      </span>
+      <span class="state"><span class="chip"></span><span class="count"></span></span>
+    </button>
+    <div class="grant-body" hidden>
+      <dl class="facts"></dl>
+      <div class="crit"><h3>Who can apply</h3><ul></ul></div>
+      <p class="notes"></p>
+      <div class="actions">
+        <a class="btn primary apply" target="_blank" rel="noopener">Open the funder's page</a>
+        <button class="btn add-cal" type="button">Add to calendar</button>
+        <button class="btn copy-link" type="button">Copy link</button>
+      </div>
+    </div>
+  </li>
+</template>
+</body>
+</html>
