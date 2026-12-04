@@ -36,6 +36,21 @@ watch:
   - id: kenneth-scott
     name: Kenneth A. Scott Charitable Trust - application
     url: https://kennethscottcharitabletrust.org/application/
+  - id: will-county-cf
+    name: Community Foundation of Will County - for grant seekers
+    url: https://willcountycf.org/grants/for-grant-seekers/
+  - id: petfinder-foundation
+    name: Petfinder Foundation - apply for a grant
+    url: https://petfinderfoundation.org/for-grantees/apply-for-a-grant/
+  - id: petsmart-adoption-prep
+    name: PetSmart Charities - Adoption Prep grant
+    url: https://petsmartcharities.org/pro/grants/adoption-prep
+  - id: pedigree-foundation
+    name: PEDIGREE Foundation
+    url: https://www.pedigreefoundation.org/
+  - id: banfield-foundation
+    name: Banfield Foundation
+    url: https://www.banfieldfoundation.org/
 
 # Federal search via the Grants.gov public API (no key required).
 grants_gov:
@@ -45,4 +60,5 @@ grants_gov:
     - community cat
     - animal shelter
     - companion animal
+    - animal welfare
   statuses: forecasted|posted

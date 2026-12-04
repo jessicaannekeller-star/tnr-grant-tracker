@@ -1,4 +1,5 @@
-# Curated, human-verified TNR / community-cat grant opportunities.
+# Curated, human-verified grants for animal shelters, rescues and TNR /
+# community-cat programs, with a Chicagoland focus.
 #
 # Each entry is ONE application cycle. When a funder opens a new cycle,
 # add a new entry (keep the old one -- it becomes part of the history/archive).
@@ -18,6 +19,8 @@
 #   eligible      list of applicant types: nonprofit, municipal, rescue,
 #                 clinic, tribal, for-profit-vet, fiscal-sponsor
 #   tnr_fit       direct | eligible | partial  (how squarely TNR fits)
+#   focus         what the money is for: tnr, spay-neuter, adoption, medical,
+#                 dogs, shelter-operations, capital
 #   criteria      bullet list of key requirements
 #   notes         anything else worth knowing
 #   verified      YYYY-MM-DD a human last checked this against the source
@@ -34,6 +37,7 @@
   amount_note: Typical range. Funds release after the course is completed and the project is approved; includes tuition for one 8-week certification course.
   eligible: [nonprofit, municipal, fiscal-sponsor]
   tnr_fit: direct
+  focus: [tnr, spay-neuter]
   criteria:
     - 501(c)(3), municipal entity, or fiscally sponsored
     - Active or planned community cat program
@@ -55,13 +59,14 @@
   amount_max: 8000
   eligible: [nonprofit, municipal, fiscal-sponsor]
   tnr_fit: direct
+  focus: [tnr, spay-neuter]
   criteria:
     - Active or planned community cat program
   notes: Launch cycle of the program, announced July 1, 2025.
   verified: 2026-12-04
 
 - id: aspca-shelters-spay-neuter-2026
-  title: ASPCA Grants for Shelters and Spay/Neuter Clinics
+  title: ASPCA Grants for Shelters and Spay/Neuter Clinics (2026)
   funder: ASPCA
   url: https://aspcapro.org/2026grants
   region: National
@@ -69,9 +74,10 @@
   close_date: 2026-06-26
   amount_min: 10000
   amount_max: 500000
-  amount_note: "$10k-$100k for Increasing Surgeries or Special Projects; $100k-$500k for Major Capital Projects."
+  amount_note: "Spay/neuter: $10k-$100k for Increasing Surgeries or Special Projects, $100k-$500k for Major Capital Projects. Shelter categories included Critical Shelter Infrastructure ($25k-$100k) and Strengthening Shelter Essentials."
   eligible: [nonprofit, municipal, tribal, for-profit-vet]
   tnr_fit: eligible
+  focus: [spay-neuter, shelter-operations, capital]
   criteria:
     - Offer or facilitate affordable spay/neuter for owned, shelter, and/or community cats and dogs
     - Shelters and rescues must report to Shelter Animals Count (SAC)
@@ -92,14 +98,15 @@
   amount_note: No-Kill Excellence up to $60,000, capped at 10% of operating budget.
   eligible: [nonprofit, municipal]
   tnr_fit: eligible
+  focus: [shelter-operations, adoption, tnr]
   criteria:
     - Best Friends Network partner
     - Data reported in Shelter Pet Data Alliance (monthly Jan 2025-Aug 2026) or annual community data
     - No-Kill Excellence requires a verified 90% save rate; Save Them All is for shelters below 90%
     - Targeted TNR and return-to-field projects fit the program priorities
     - Funds spent within one year; US only
-  notes: Letter-of-interest window opened Sept 14, 2026 and is now closed. Close date wasn't published. Decisions expected Nov-Dec 2026.
-  closed: true
+  close_date: 2026-10-14
+  notes: Letters of interest were due October 14, 2026. Invited applicants submit the full grant application by December 16, 2026; final decisions end of December.
   verified: 2026-12-04
 
 - id: bissell-fix-the-future
@@ -111,25 +118,45 @@
   amount_note: In-kind. BISSELL pays contracted veterinarians directly, not a cash award.
   eligible: [nonprofit, municipal, rescue]
   tnr_fit: partial
+  focus: [spay-neuter]
   criteria:
     - Must be an approved Partners for Pets member
     - Apply to become a Host Organization (fixthefuture@bissellpetfoundation.org)
   notes: More than 210,000 animals were spayed or neutered through Fix the Future in 2025.
   verified: 2026-12-04
 
-- id: petco-love-intake-diversion
-  title: Intake Diversion & Spay/Neuter Providers
+- id: petco-love-access-to-care-2026
+  title: Petco Love Access to Care grants (spay/neuter, low-cost care and TNR)
   funder: Petco Love
   url: https://petcolove.org/for-partners/investment-opportunities/
   region: National
+  open_date: 2026-09-01
+  close_date: 2026-09-30
   amount_note: Petco Love's median grant was about $13,000 in 2025.
   eligible: [nonprofit, municipal, clinic]
   tnr_fit: direct
+  focus: [spay-neuter, tnr, medical]
   criteria:
-    - Primary mission is spay/neuter or intake diversion
-    - Community cat groups and spay/neuter clinics are explicitly welcome
+    - Spay/neuter clinics, full-service low-cost providers and TNR groups
     - Submit an Annual Data Report in the Petco Love Partner Portal before applying
-  notes: Windows are announced on the funder's page and have shifted year to year (the 2025 cycle closed April 30). The daily page watcher flags when this page changes.
+  notes: The window has moved around (the 2025 cycle closed April 30; the 2026 cycle ran September 1 to 30).
+  verified: 2026-12-04
+
+- id: petco-love-access-to-care-2027
+  title: Petco Love Access to Care grants (2027)
+  funder: Petco Love
+  url: https://petcolove.org/for-partners/investment-opportunities/
+  region: National
+  open_date: 2027-09-01
+  close_date: 2027-09-30
+  dates_estimated: true
+  eligible: [nonprofit, municipal, clinic]
+  tnr_fit: direct
+  focus: [spay-neuter, tnr, medical]
+  criteria:
+    - Spay/neuter clinics, full-service low-cost providers and TNR groups
+    - Annual Data Report submitted in the Petco Love Partner Portal
+  notes: Estimated from the 2026 cycle. Petco Love has changed this window before, so watch for the announcement.
   verified: 2026-12-04
 
 - id: petsmart-charities-vet-access
@@ -140,6 +167,7 @@
   amount_note: Varies.
   eligible: [nonprofit]
   tnr_fit: partial
+  focus: [medical, spay-neuter]
   criteria:
     - Holistic access-to-care programs; may include spay/neuter
     - Does NOT fund spay/neuter-only programs
@@ -161,6 +189,7 @@
   amount_note: The county has covered up to $40 per spay or neuter; the rebate goes to the veterinary clinic.
   eligible: [clinic, for-profit-vet]
   tnr_fit: partial
+  focus: [spay-neuter]
   criteria:
     - Runs during February only (it has occasionally been extended)
     - Veterinary hospitals and clinics apply for the rebate with the county's form and a W-9
@@ -176,6 +205,7 @@
   amount_note: An $8 million program in total, for planning and building shelter space.
   eligible: [nonprofit, municipal]
   tnr_fit: partial
+  focus: [capital]
   criteria:
     - Non-profit and governmental animal shelters in Cook County
     - Covers planning and construction to expand shelter capacity
@@ -191,6 +221,7 @@
   amount_note: Not published; request only what the project needs. Past animal welfare awards include $15,000 to Feral Fixers (2022).
   eligible: [nonprofit]
   tnr_fit: eligible
+  focus: [shelter-operations]
   criteria:
     - 501(c)(3) that primarily serves DuPage County (at least 50% DuPage residents, a DuPage facility, or a demonstrated DuPage presence)
     - Animal welfare is in the fall cycle, for programs that support the well-being of domestic animals
@@ -210,6 +241,7 @@
   amount_note: Not published.
   eligible: [nonprofit]
   tnr_fit: eligible
+  focus: [shelter-operations]
   criteria:
     - 501(c)(3) that primarily serves DuPage County
     - Animal welfare is in the fall cycle
@@ -224,6 +256,7 @@
   amount_note: Past animal welfare awards were about $4,000 to $10,000.
   eligible: [nonprofit]
   tnr_fit: eligible
+  focus: [shelter-operations, tnr]
   criteria:
     - Organizations serving animals in Lake County, Illinois
     - Priority for new or innovative approaches, and for needs where the applicant is the only provider in the area
@@ -237,9 +270,218 @@
   region: Ohio and select Great Lakes counties
   eligible: [nonprofit, clinic]
   tnr_fit: eligible
+  focus: [spay-neuter, tnr, medical, adoption]
   criteria:
     - Companion-animal and wildlife organizations in Ohio and select counties of neighboring states
     - Spay/neuter and trap-neuter-return are listed funding areas
     - Letter of inquiry first, through the trust's online portal
   notes: Grant databases list Illinois organizations as eligible, but the trust's own site only says select counties outside Ohio. Confirm your county before applying. One listing shows a letter of inquiry due December 15, 2026.
+  verified: 2026-12-04
+
+- id: will-county-cf-community-partner-2026
+  title: Community Foundation of Will County - Community Partner Grants (2026)
+  funder: The Community Foundation of Will County
+  url: https://willcountycf.org/grants/for-grant-seekers/
+  region: Will County, IL
+  open_date: 2026-04-01
+  close_date: 2026-06-07
+  amount_note: Not published. A past cycle listed awards around $15,000.
+  eligible: [nonprofit]
+  tnr_fit: partial
+  focus: [shelter-operations]
+  criteria:
+    - 501(c)(3) located in Will County or serving a significant number of Will County residents
+    - Stated priorities are health, education, human services and the arts; animal welfare isn't named, so call the foundation before applying
+  notes: Notifications went out in late August 2026.
+  verified: 2026-12-04
+
+- id: will-county-cf-community-partner-2027
+  title: Community Foundation of Will County - Community Partner Grants (2027)
+  funder: The Community Foundation of Will County
+  url: https://willcountycf.org/grants/for-grant-seekers/
+  region: Will County, IL
+  open_date: 2027-04-01
+  close_date: 2027-06-07
+  dates_estimated: true
+  eligible: [nonprofit]
+  tnr_fit: partial
+  focus: [shelter-operations]
+  criteria:
+    - 501(c)(3) located in Will County or serving a significant number of Will County residents
+    - Ask the foundation whether an animal welfare project fits its priorities
+  notes: Estimated from the 2026 cycle (opened April 1, due June 7). The foundation usually holds information meetings in March.
+  verified: 2026-12-04
+
+- id: petfinder-foundation-grants
+  title: Petfinder Foundation grants (cash and product)
+  funder: Petfinder Foundation
+  url: https://petfinderfoundation.org/for-grantees/apply-for-a-grant/
+  region: National
+  rolling: true
+  amount_note: Mostly small grants, often $100 to $1,000, with some programs up to $10,000. Many are awarded monthly until funds run out.
+  eligible: [nonprofit, rescue, municipal]
+  tnr_fit: partial
+  focus: [adoption, medical]
+  criteria:
+    - Active Petfinder member in good standing, with up-to-date adoptable pet listings
+    - EIN, recent Form 990, and average monthly intake, adoption and euthanasia numbers
+    - One grant per program per year; report with receipts and pet photos afterward
+  notes: Which grants are open changes month to month; check the portal. Good for medical costs, enrichment and adoption promotions rather than TNR itself.
+  verified: 2026-12-04
+
+- id: petsmart-adoption-prep-2026
+  title: PetSmart Charities Adoption Prep Grant (2026)
+  funder: PetSmart Charities
+  url: https://petsmartcharities.org/pro/grants/adoption-prep
+  region: National
+  open_date: 2026-09-08
+  close_date: 2026-10-02
+  eligible: [nonprofit, rescue, municipal]
+  tnr_fit: partial
+  focus: [adoption]
+  criteria:
+    - Approved, active PetSmart Charities in-store adoption partner
+    - Minimum in-store adoptions for your cohort, processed through AME
+    - Confirmed support from your PetSmart store team
+  notes: Funds in-store adoption programs (staff, marketing, foster support, event supplies, software). Does not fund vehicle purchases, capital campaigns or veterinary care.
+  verified: 2026-12-04
+
+- id: petsmart-adoption-prep-2027
+  title: PetSmart Charities Adoption Prep Grant (2027)
+  funder: PetSmart Charities
+  url: https://petsmartcharities.org/pro/grants/adoption-prep
+  region: National
+  open_date: 2027-09-01
+  dates_estimated: true
+  eligible: [nonprofit, rescue, municipal]
+  tnr_fit: partial
+  focus: [adoption]
+  criteria:
+    - Approved, active PetSmart Charities in-store adoption partner
+    - Minimum in-store adoptions for your cohort
+    - Confirmed support from your PetSmart store team
+  notes: PetSmart Charities says the next application opens in September 2027; the exact day and deadline aren't posted yet. The 2026 window ran September 8 to October 2.
+  verified: 2026-12-04
+
+# ------------------------------------------------------------------
+# General shelter grants (dogs and cats, medical, adoption, operations)
+# ------------------------------------------------------------------
+
+- id: petco-love-animal-welfare-orgs-2026
+  title: Petco Love Animal Welfare Organizations grants (2026)
+  funder: Petco Love
+  url: https://petcolove.org/for-partners/investment-opportunities/
+  region: National
+  open_date: 2026-02-01
+  close_date: 2026-03-31
+  eligible: [nonprofit, municipal, rescue]
+  tnr_fit: partial
+  focus: [shelter-operations, adoption]
+  criteria:
+    - For organizations whose primary purpose is sheltering and adoptions
+    - Annual Data Report submitted in the Petco Love Partner Portal
+    - Listings describe a minimum intake of about 250 animals a year and use of Petco Love Lost
+  verified: 2026-12-04
+
+- id: petco-love-animal-welfare-orgs-2027
+  title: Petco Love Animal Welfare Organizations grants (2027)
+  funder: Petco Love
+  url: https://petcolove.org/for-partners/investment-opportunities/
+  region: National
+  open_date: 2027-02-01
+  close_date: 2027-03-31
+  dates_estimated: true
+  eligible: [nonprofit, municipal, rescue]
+  tnr_fit: partial
+  focus: [shelter-operations, adoption]
+  criteria:
+    - For organizations whose primary purpose is sheltering and adoptions
+    - Annual Data Report submitted in the Petco Love Partner Portal before the window opens
+  notes: Estimated from the 2026 cycle (February 1 to March 31). Get the Annual Data Report done in January.
+  verified: 2026-12-04
+
+- id: petco-love-vaccinated-loved-2027
+  title: Petco Love Vaccinated & Loved (free vaccine program) 2027
+  funder: Petco Love
+  url: https://petcolove.org/for-partners/investment-opportunities/
+  region: National
+  open_date: 2027-02-01
+  close_date: 2027-03-31
+  dates_estimated: true
+  amount_note: Vaccines and support for free community vaccine clinics.
+  eligible: [nonprofit, clinic]
+  tnr_fit: partial
+  focus: [medical]
+  criteria:
+    - Organizations offering free vaccine services to communities in need
+    - Annual Data Report submitted in the Petco Love Partner Portal
+  notes: The 2026 cycle ran February 1 to March 31; 2027 dates are estimated.
+  verified: 2026-12-04
+
+- id: pedigree-foundation-2027
+  title: PEDIGREE Foundation grants (2027)
+  funder: PEDIGREE Foundation
+  url: https://www.pedigreefoundation.org/
+  region: National
+  open_date: 2027-03-08
+  close_date: 2027-04-12
+  dates_estimated: true
+  amount_note: Many awards fall between $5,000 and $25,000; program development grants $10,000 to $15,000.
+  eligible: [nonprofit, rescue]
+  tnr_fit: partial
+  focus: [dogs, adoption, medical]
+  criteria:
+    - 501(c)(3) shelters and foster-based rescues in the US, including municipal shelters with a "Friends of" 501(c)(3)
+    - Projects must help dogs
+  notes: Estimated from 2026, when the cycle opened in early March and closed April 13. Dogs only.
+  verified: 2026-12-04
+
+- id: banfield-community-care
+  title: Banfield Foundation Community Care Grant
+  funder: Banfield Foundation
+  url: https://www.banfieldfoundation.org/
+  region: National
+  rolling: true
+  amount_note: Banfield Foundation's median grant was about $10,000 in 2024.
+  eligible: [nonprofit, municipal]
+  tnr_fit: partial
+  focus: [medical]
+  criteria:
+    - 501(c)(3) or government agency providing affordable veterinary care to owned pets of low-income families
+    - Can't receive Banfield funding three years in a row
+  notes: Applications are reviewed quarterly (January, April, July and October), with awards the following month. A fit for NAWS's charitable veterinary services.
+  verified: 2026-12-04
+
+- id: bissell-grateful-pet
+  title: BISSELL Grateful Pet (medical care before adoption)
+  funder: BISSELL Pet Foundation
+  url: https://www.bissellpetfoundation.org/grant-information/
+  region: National
+  rolling: true
+  amount_max: 2500
+  amount_note: Funding or a match of up to $2,500 per pet.
+  eligible: [nonprofit, municipal, rescue]
+  tnr_fit: partial
+  focus: [medical, adoption]
+  criteria:
+    - Approved BISSELL Partners for Pets member
+    - For an individual shelter pet whose medical needs are keeping it from being adopted
+  verified: 2026-12-04
+
+- id: bluepearl-equipment-2027-feb
+  title: BluePearl Cares Veterinary Medical Equipment Grant (February 2027)
+  funder: BluePearl Cares
+  url: https://mvhcares.tfaforms.net/f/BPCMEG
+  region: National
+  open_date: 2027-02-01
+  close_date: 2027-02-28
+  dates_estimated: true
+  amount_max: 15000
+  eligible: [nonprofit, municipal]
+  tnr_fit: partial
+  focus: [medical, capital]
+  criteria:
+    - Nonprofit animal welfare organizations or government animal service agencies
+    - Equipment for on-site shelter clinics, low-cost practices, mobile units or pop-up clinics
+  notes: Applications are taken in February and August, with awards the next month. A fit for the NAWS clinic (anesthesia, dental, x-ray, autoclaves and similar).
   verified: 2026-12-04
