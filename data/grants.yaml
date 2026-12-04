@@ -82,75 +82,6 @@
   notes: Final decisions were due by October 21, 2026. Questions to ASNA.spayneutergrants@aspca.org.
   verified: 2026-12-04
 
-- id: maryland-spay-neuter-fy27
-  title: Maryland Spay and Neuter Grants Program (FY27) - Feral Cat-Focused
-  funder: Maryland Department of Agriculture
-  url: https://mda.maryland.gov/spay_neuter_program/Pages/grant-applications.aspx
-  region: Maryland
-  open_date: 2026-01-16
-  close_date: 2026-04-17
-  amount_note: Awards vary by project. FY26 feral-cat awards ranged roughly $11,500-$42,000.
-  eligible: [nonprofit, municipal]
-  tnr_fit: direct
-  criteria:
-    - Projects must serve Maryland and produce a net increase in spay/neuter surgeries
-    - Separate feral cat-focused application form
-    - Competitive; judged against all other applications
-  notes: Does not fund individuals.
-  verified: 2026-12-04
-
-- id: maryland-spay-neuter-fy28
-  title: Maryland Spay and Neuter Grants Program (FY28)
-  funder: Maryland Department of Agriculture
-  url: https://mda.maryland.gov/spay_neuter_program/Pages/grant-applications.aspx
-  region: Maryland
-  open_date: 2027-01-15
-  close_date: 2027-04-09
-  dates_estimated: true
-  amount_note: Awards vary by project.
-  eligible: [nonprofit, municipal]
-  tnr_fit: direct
-  criteria:
-    - Projects must serve Maryland and produce a net increase in spay/neuter surgeries
-    - Feral cat-focused and pet-focused applications
-  notes: The state says FY28 details will be posted in December 2026 and the window opens in January 2027 (typically early January to early April). Dates shown are estimates until announced.
-  verified: 2026-12-04
-
-- id: cdfa-pet-lovers-2026
-  title: Pet Lover's Spay and Neuter Grant Program (2026)
-  funder: California Department of Food and Agriculture
-  url: https://www.cdfa.ca.gov/SpayNeuter/
-  region: California
-  open_date: 2025-12-04
-  close_date: 2026-01-05
-  amount_note: Up to $500,000 total across all awards; individual awards around $37k-$50k in recent cycles.
-  eligible: [nonprofit, municipal]
-  tnr_fit: direct
-  criteria:
-    - California organizations providing spay/neuter services
-    - Feral cat / Trap-Neuter-Return is an eligible program type
-    - One proposal per organization
-    - Required application template and documentation
-  notes: Due 5:00 p.m. PT. Late submissions not accepted.
-  verified: 2026-12-04
-
-- id: cdfa-pet-lovers-2027
-  title: Pet Lover's Spay and Neuter Grant Program (2027)
-  funder: California Department of Food and Agriculture
-  url: https://www.cdfa.ca.gov/SpayNeuter/
-  region: California
-  open_date: 2026-12-07
-  close_date: 2027-01-08
-  dates_estimated: true
-  amount_note: Up to $500,000 total in recent cycles.
-  eligible: [nonprofit, municipal]
-  tnr_fit: direct
-  criteria:
-    - California organizations providing spay/neuter services
-    - Feral cat / TNR is an eligible program type
-  notes: Projected from the last two cycles (released Nov 4, 2024 and Dec 4, 2025, each open about a month). Not yet announced.
-  verified: 2026-12-04
-
 - id: best-friends-rachael-ray-2027
   title: Rachael Ray No-Kill Excellence & Save Them All Grants (2027 cycle)
   funder: Best Friends Animal Society / Rachael Ray Foundation
@@ -169,22 +100,6 @@
     - Funds spent within one year; US only
   notes: Letter-of-interest window opened Sept 14, 2026 and is now closed. Close date wasn't published. Decisions expected Nov-Dec 2026.
   closed: true
-  verified: 2026-12-04
-
-- id: nys-apcp-rolling
-  title: New York State Animal Population Control Program (APCP)
-  funder: ASPCA on behalf of NYS Dept. of Agriculture and Markets
-  url: https://www.aspcapro.org/node/510
-  region: New York
-  rolling: true
-  amount_note: Varies by project.
-  eligible: [nonprofit, municipal]
-  tnr_fit: eligible
-  criteria:
-    - New York municipal/county shelters and animal control, or NY-based 501(c)(3) animal welfare organizations
-    - Veterinary services by NY-licensed veterinarians
-    - One project per application (multiple applications allowed)
-  notes: Ongoing, no deadline. NYS re-bid the program administrator in 2026 (RFP 0394), so check that the ASPCA still administers it.
   verified: 2026-12-04
 
 - id: bissell-fix-the-future
@@ -229,4 +144,102 @@
     - Holistic access-to-care programs; may include spay/neuter
     - Does NOT fund spay/neuter-only programs
   notes: Useful if your TNR work is part of a broader low-cost vet care program.
+  verified: 2026-12-04
+
+# ------------------------------------------------------------------
+# Chicagoland and Illinois
+# ------------------------------------------------------------------
+
+- id: cook-county-spay-neuter-rebate-2027
+  title: Cook County Spay and Neuter Rebate Program (February 2027)
+  funder: Cook County Department of Animal and Rabies Control
+  url: https://www.cookcountyil.gov/content/spay-and-neuter-rebate-program
+  region: Cook County, IL
+  open_date: 2027-02-01
+  close_date: 2027-02-28
+  dates_estimated: true
+  amount_note: The county has covered up to $40 per spay or neuter; the rebate goes to the veterinary clinic.
+  eligible: [clinic, for-profit-vet]
+  tnr_fit: partial
+  criteria:
+    - Runs during February only (it has occasionally been extended)
+    - Veterinary hospitals and clinics apply for the rebate with the county's form and a W-9
+    - Pets must belong to Cook County residents and have a current Cook County rabies tag (vaccination the day of surgery is allowed)
+  notes: A discount for owned pets, not a grant to TNR groups, but useful if your clinic partners can claim it. Recurs every February; dates are estimated until the county announces them.
+  verified: 2026-12-04
+
+- id: cook-county-animal-shelter-grant
+  title: Housing Cook County's Animals (Animal Shelter Grant Program)
+  funder: Cook County Department of Animal and Rabies Control
+  url: https://cookcountyil.gov/AnimalShelterGrant
+  region: Cook County, IL
+  amount_note: An $8 million program in total, for planning and building shelter space.
+  eligible: [nonprofit, municipal]
+  tnr_fit: partial
+  criteria:
+    - Non-profit and governmental animal shelters in Cook County
+    - Covers planning and construction to expand shelter capacity
+  notes: The county isn't accepting applications right now. The daily page check will flag it if that changes.
+  verified: 2026-12-04
+
+- id: dupage-community-impact-2026
+  title: DuPage Foundation Community Impact Grant, fall cycle (animal welfare)
+  funder: DuPage Foundation
+  url: https://www.dupagefoundation.org/community-impact-grant/
+  region: DuPage County, IL
+  close_date: 2026-09-04
+  amount_note: Not published; request only what the project needs. Past animal welfare awards include $15,000 to Feral Fixers (2022).
+  eligible: [nonprofit]
+  tnr_fit: eligible
+  criteria:
+    - 501(c)(3) that primarily serves DuPage County (at least 50% DuPage residents, a DuPage facility, or a demonstrated DuPage presence)
+    - Animal welfare is in the fall cycle, for programs that support the well-being of domestic animals
+    - One-year awards
+  notes: Questions to Barb Szczepaniak, barb@dupagefoundation.org, 630.598.5280.
+  closed: true
+  verified: 2026-12-04
+
+- id: dupage-community-impact-2027
+  title: DuPage Foundation Community Impact Grant, fall cycle (animal welfare) 2027
+  funder: DuPage Foundation
+  url: https://www.dupagefoundation.org/community-impact-grant/
+  region: DuPage County, IL
+  open_date: 2027-05-17
+  close_date: 2027-09-03
+  dates_estimated: true
+  amount_note: Not published.
+  eligible: [nonprofit]
+  tnr_fit: eligible
+  criteria:
+    - 501(c)(3) that primarily serves DuPage County
+    - Animal welfare is in the fall cycle
+  notes: Estimated from 2025, when the fall application opened in mid-May and was due September 5.
+  verified: 2026-12-04
+
+- id: lake-county-cf-animal-welfare
+  title: Lake County Community Foundation Fall Grant (Animal Welfare / Lake County Humane Society Fund)
+  funder: The Lake County Community Foundation
+  url: https://www.lakecountycf.org/how-to-apply/
+  region: Lake County, IL
+  amount_note: Past animal welfare awards were about $4,000 to $10,000.
+  eligible: [nonprofit]
+  tnr_fit: eligible
+  criteria:
+    - Organizations serving animals in Lake County, Illinois
+    - Priority for new or innovative approaches, and for needs where the applicant is the only provider in the area
+  notes: Has funded community cat work before (Fat Cat Rescue and Spay and Stay, $7,000 each, for feral and stray cats in 2018). The fall cycle used to open in August and moved to October in 2025, so dates aren't shown until the foundation posts them.
+  verified: 2026-12-04
+
+- id: kenneth-scott-charitable-trust
+  title: Kenneth A. Scott Charitable Trust Animal Welfare Grants
+  funder: Kenneth A. Scott Charitable Trust (a KeyBank trust)
+  url: https://kennethscottcharitabletrust.org/application/
+  region: Ohio and select Great Lakes counties
+  eligible: [nonprofit, clinic]
+  tnr_fit: eligible
+  criteria:
+    - Companion-animal and wildlife organizations in Ohio and select counties of neighboring states
+    - Spay/neuter and trap-neuter-return are listed funding areas
+    - Letter of inquiry first, through the trust's online portal
+  notes: Grant databases list Illinois organizations as eligible, but the trust's own site only says select counties outside Ohio. Confirm your county before applying. One listing shows a letter of inquiry due December 15, 2026.
   verified: 2026-12-04

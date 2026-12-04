@@ -9,12 +9,6 @@ watch:
   - id: aspca-pro-grants
     name: ASPCA Pro - grant opportunities
     url: https://www.aspcapro.org/grants
-  - id: maryland-mda
-    name: Maryland Spay and Neuter Grants Program
-    url: https://mda.maryland.gov/spay_neuter_program/Pages/grant-applications.aspx
-  - id: cdfa-spay-neuter
-    name: CDFA Pet Lover's Spay and Neuter
-    url: https://www.cdfa.ca.gov/SpayNeuter/
   - id: best-friends-grants
     name: Best Friends - Rachael Ray grants
     url: https://bestfriends.org/network/partner-perk/no-kill-excellence-grants
@@ -27,6 +21,21 @@ watch:
   - id: bissell
     name: BISSELL Pet Foundation - grant information
     url: https://www.bissellpetfoundation.org/grant-information/
+  - id: cook-county-rebate
+    name: Cook County - spay and neuter rebate
+    url: https://www.cookcountyil.gov/content/spay-and-neuter-rebate-program
+  - id: cook-county-shelter-grant
+    name: Cook County - animal shelter grant program
+    url: https://cookcountyil.gov/AnimalShelterGrant
+  - id: dupage-foundation
+    name: DuPage Foundation - Community Impact grant
+    url: https://www.dupagefoundation.org/community-impact-grant/
+  - id: lake-county-cf
+    name: Lake County Community Foundation - how to apply
+    url: https://www.lakecountycf.org/how-to-apply/
+  - id: kenneth-scott
+    name: Kenneth A. Scott Charitable Trust - application
+    url: https://kennethscottcharitabletrust.org/application/
 
 # Federal search via the Grants.gov public API (no key required).
 grants_gov:
