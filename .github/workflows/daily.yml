@@ -1,0 +1,76 @@
+name: Daily grant update
+
+on:
+  schedule:
+    - cron: "23 11 * * *"   # every day, 5:23 a.m. Central (11:23 UTC)
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+
+permissions:
+  contents: write   # commit refreshed data files
+  issues: write     # open review issues for changes
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Check Grants.gov and funder pages
+        if: github.event_name != 'push'
+        run: python -m tnr_grants update --report update-report.json
+
+      - name: Save refreshed data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "grant-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/discovered.json data/page_watch.json
+          if git diff --cached --quiet; then
+            echo "No data changes today."
+          else
+            git commit -m "Daily data refresh $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Open review issues for new grants and changed pages
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/open_issues.py update-report.json
+
+      - name: Build site
+        run: python -m tnr_grants build
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: update-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
