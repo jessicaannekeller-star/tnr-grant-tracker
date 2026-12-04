@@ -1,0 +1,39 @@
+# Funder pages checked every day for changes.
+# When a page's text changes, the site shows an alert and the workflow
+# opens a GitHub issue so a human can update grants.yaml.
+
+watch:
+  - id: united-spay-alliance-summerlee
+    name: United Spay Alliance - Summerlee grant page
+    url: https://www.unitedspayalliance.org/summerlee-grant/
+  - id: aspca-pro-grants
+    name: ASPCA Pro - grant opportunities
+    url: https://www.aspcapro.org/grants
+  - id: maryland-mda
+    name: Maryland Spay and Neuter Grants Program
+    url: https://mda.maryland.gov/spay_neuter_program/Pages/grant-applications.aspx
+  - id: cdfa-spay-neuter
+    name: CDFA Pet Lover's Spay and Neuter
+    url: https://www.cdfa.ca.gov/SpayNeuter/
+  - id: best-friends-grants
+    name: Best Friends - Rachael Ray grants
+    url: https://bestfriends.org/network/partner-perk/no-kill-excellence-grants
+  - id: petco-love
+    name: Petco Love - investment opportunities
+    url: https://petcolove.org/for-partners/investment-opportunities/
+  - id: petsmart-charities
+    name: PetSmart Charities - grants
+    url: https://petsmartcharities.org/grants
+  - id: bissell
+    name: BISSELL Pet Foundation - grant information
+    url: https://www.bissellpetfoundation.org/grant-information/
+
+# Federal search via the Grants.gov public API (no key required).
+grants_gov:
+  keywords:
+    - spay neuter
+    - feral cat
+    - community cat
+    - animal shelter
+    - companion animal
+  statuses: forecasted|posted
