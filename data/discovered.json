@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "id": "grants-gov-355044",
+    "title": "Animal and Veterinary Innovation Centers (U18)",
+    "funder": "Food and Drug Administration",
+    "url": "https://www.grants.gov/search-results-detail/355044",
+    "region": "National",
+    "open_date": "2024-06-20",
+    "close_date": "2028-05-12",
+    "dates_estimated": false,
+    "amount_min": null,
+    "amount_max": 1250000,
+    "eligible": [],
+    "tnr_fit": "review",
+    "criteria": [
+      "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)",
+      "Private institutions of higher education",
+      "Public and State controlled institutions of higher education"
+    ],
+    "notes": "The purpose of this Funding Opportunity Announcement (FOA) is to solicit applications for inclusion as Animal and Veterinary Innovation Centers, which are intended to form long-term partnerships to address priority areas for FDA's Center for Veterinary Medicine (CVM). This includes CVM developing cooperative agreement(s) with academic research institutions (public and private) to:&nbsp; 1. Drive r...",
+    "source": "grants.gov",
+    "first_seen": "2026-12-04",
+    "opportunity_number": "PAR-24-251"
+  },
+  {
+    "id": "grants-gov-356055",
+    "title": "Computational and Data-Enabled Science and Engineering",
+    "funder": "U.S. National Science Foundation",
+    "url": "https://www.grants.gov/search-results-detail/356055",
+    "region": "National",
+    "open_date": "2024-08-15",
+    "close_date": null,
+    "dates_estimated": false,
+    "amount_min": null,
+    "amount_max": null,
+    "eligible": [],
+    "tnr_fit": "review",
+    "criteria": [
+      "Unrestricted (i.e., open to any type of entity above), subject to any clarification in text field entitled \"Additional Information on Eligibility\""
+    ],
+    "notes": "Large-scale simulations and the ability to accumulate massive amounts of data have revolutionized science and engineering. The goal of the Computational and Data-enabled Science and Engineering (CDS&amp;E) meta-program is to identify and capitalize on opportunities for major scientific and engineering breakthroughs through new computational and data-analysis approaches and best practices. The CDS&...",
+    "source": "grants.gov",
+    "first_seen": "2026-12-04",
+    "opportunity_number": "PD-24-8084"
+  }
+]

@@ -1,1 +1,76 @@
-{}
+{
+  "aspca-pro-grants": {
+    "dates_found": [],
+    "hash": "e9b3eed8c6d0df3a83e626e6dddd6af10fec6352c7e9a31bd3bf456ee8a8fa29",
+    "highlights": [],
+    "last_checked": "2026-12-04",
+    "name": "ASPCA Pro - grant opportunities",
+    "url": "https://www.aspcapro.org/grants"
+  },
+  "best-friends-grants": {
+    "dates_found": [],
+    "hash": "11667b552c224e6b1a3386fab8778808d29474240142806da6137531eac228b0",
+    "highlights": [],
+    "last_checked": "2026-12-04",
+    "name": "Best Friends - Rachael Ray grants",
+    "url": "https://bestfriends.org/network/partner-perk/no-kill-excellence-grants"
+  },
+  "bissell": {
+    "dates_found": [],
+    "hash": "492c42f345d294ed6cbaf0f37e2a6c84c48f89782322a8231312188bcf2378eb",
+    "highlights": [],
+    "last_checked": "2026-12-04",
+    "name": "BISSELL Pet Foundation - grant information",
+    "url": "https://www.bissellpetfoundation.org/grant-information/"
+  },
+  "cdfa-spay-neuter": {
+    "dates_found": [],
+    "hash": "983f53929dd39947a594697495bcb34e0d75f7ac1c15920a5883b183fa592496",
+    "highlights": [],
+    "last_checked": "2026-12-04",
+    "name": "CDFA Pet Lover's Spay and Neuter",
+    "url": "https://www.cdfa.ca.gov/SpayNeuter/"
+  },
+  "maryland-mda": {
+    "dates_found": [],
+    "hash": "4068f8362fd35445f24896461ebdf6d79666046476096ec4f5fa0a2c87cfb847",
+    "highlights": [],
+    "last_checked": "2026-12-04",
+    "name": "Maryland Spay and Neuter Grants Program",
+    "url": "https://mda.maryland.gov/spay_neuter_program/Pages/grant-applications.aspx"
+  },
+  "petco-love": {
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://petcolove.org/for-partners/investment-opportunities/",
+    "last_checked": "2026-12-04",
+    "name": "Petco Love - investment opportunities",
+    "url": "https://petcolove.org/for-partners/investment-opportunities/"
+  },
+  "petsmart-charities": {
+    "dates_found": [],
+    "hash": "3f11ea5d0faf3ec6f2631370601a2d29ee6ee966548c1899d883bd2a52cca9c3",
+    "highlights": [],
+    "last_checked": "2026-12-04",
+    "name": "PetSmart Charities - grants",
+    "url": "https://petsmartcharities.org/grants"
+  },
+  "united-spay-alliance-summerlee": {
+    "dates_found": [
+      "November 8\u201322, 2026",
+      "January 8, 2027",
+      "March 29, 2027",
+      "April 10, 2027",
+      "July 15, 2027",
+      "November 22, 2026"
+    ],
+    "hash": "ad4e5878f4d21088aca23b8d07d4e4c2e3b9b8df0d21475a13ec47d5d27aeb22",
+    "highlights": [
+      "How the Program Works Here\u2019s what you can expect if you are accepted into the Sustainable Solutions Grant Program: Application period: November 8\u201322, 2026 The application is open for two weeks only.",
+      "Project proposals due March 29, 2027 Using what you learned in the course, you'll develop a targeted project and submit a funding proposal.",
+      "Wrap-up and final report due no later than July 15, 2027 Projects are completed and a brief final report is submitted.",
+      "Applications are open now through November 22, 2026 ."
+    ],
+    "last_checked": "2026-12-04",
+    "name": "United Spay Alliance - Summerlee grant page",
+    "url": "https://www.unitedspayalliance.org/summerlee-grant/"
+  }
+}
