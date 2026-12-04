@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chicagoland TNR Grant Tracker</title>
-<meta name="description" content="Grants for TNR and community cat groups in Chicago and the suburbs: local, Illinois and national programs. Updated every day.">
+<title>Chicagoland Shelter and TNR Grants</title>
+<meta name="description" content="Grants for animal shelters, rescues and TNR groups in Chicago and the suburbs: local, Illinois and national programs. Updated every day.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 28 L9 4 L16 12 L23 4 L28 28 Z' fill='%231E3B33'/%3E%3Cpath d='M9 4 L4 9 L5 4 Z' fill='%23E9EEE8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
   <div class="wrap top-row">
     <a class="brand" href="./">
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 L9 4 L16 12 L23 4 L28 28 Z"/><path class="tip" d="M9 4 L4 9 L5 4 Z"/></svg>
-      TNR Grant Tracker
+      Shelter and TNR Grants
     </a>
     <nav class="top-links" aria-label="Site">
       <a href="grants.ics" id="cal-link">Subscribe to deadlines</a>
@@ -31,8 +31,8 @@
 <main>
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-text">
-      <h1 id="hero-title">Money for fixing Chicagoland's community cats.</h1>
-      <p class="lede">Grants for trap-neuter-return and community cat groups in Chicago and the suburbs: Cook, DuPage and Lake County programs, plus national grants open to shelters anywhere. Checked against funder pages every morning.</p>
+      <h1 id="hero-title">Grants for Chicagoland shelters and community cats.</h1>
+      <p class="lede">Funding for shelters, rescues, spay/neuter clinics and TNR groups in Chicago and the suburbs: Will, Cook, DuPage and Lake County programs, plus national grants for cats and dogs. Checked against funder pages every morning.</p>
       <p class="tally" id="tally"></p>
     </div>
     <div class="tag-holder" id="next-tag" aria-live="polite"></div>
@@ -66,12 +66,16 @@
         <select id="region"><option value="">Anywhere</option></select>
       </label>
       <label>
-        <span>TNR fit</span>
+        <span>Type of grant</span>
         <select id="fit">
           <option value="">Any</option>
-          <option value="direct">Built for community cats</option>
-          <option value="eligible">TNR is eligible</option>
-          <option value="partial">TNR as part of a bigger program</option>
+          <option value="tnr">TNR and community cats</option>
+          <option value="spay-neuter">Spay/neuter</option>
+          <option value="medical">Medical care and equipment</option>
+          <option value="adoption">Adoption programs</option>
+          <option value="dogs">Dogs</option>
+          <option value="shelter-operations">Shelter operations</option>
+          <option value="capital">Buildings and big purchases</option>
           <option value="review">Newly found, not yet reviewed</option>
         </select>
       </label>
@@ -95,7 +99,7 @@
   <div class="wrap foot-grid">
     <div>
       <h2>How this stays current</h2>
-      <p>Every morning a Python job searches Grants.gov for federal spay/neuter funding, checks each funder's page for changes, and recalculates which windows are open. Grants marked "Estimated" are projected from earlier cycles until the funder announces dates.</p>
+      <p>Every morning a Python job searches Grants.gov for federal animal welfare funding, checks each funder's page for changes, and recalculates which windows are open. Grants marked "Estimated" are projected from earlier cycles until the funder announces dates.</p>
       <p>Always confirm details on the funder's page before you apply.</p>
     </div>
     <div>
