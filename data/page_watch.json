@@ -3,15 +3,27 @@
     "dates_found": [],
     "hash": "e9b3eed8c6d0df3a83e626e6dddd6af10fec6352c7e9a31bd3bf456ee8a8fa29",
     "highlights": [],
-    "last_checked": "2026-12-04",
+    "last_checked": "2026-12-05",
     "name": "ASPCA Pro - grant opportunities",
     "url": "https://www.aspcapro.org/grants"
+  },
+  "banfield-foundation": {
+    "dates_found": [
+      "July 22, 2025",
+      "March 25, 2024",
+      "June 15, 2023"
+    ],
+    "hash": "9a14d3bb0f4aa3da0aa4418c47f8029f8b13c16666ff66e2f182e0c0e4a39e71",
+    "highlights": [],
+    "last_checked": "2026-12-05",
+    "name": "Banfield Foundation",
+    "url": "https://www.banfieldfoundation.org/"
   },
   "best-friends-grants": {
     "dates_found": [],
     "hash": "11667b552c224e6b1a3386fab8778808d29474240142806da6137531eac228b0",
     "highlights": [],
-    "last_checked": "2026-12-04",
+    "last_checked": "2026-12-05",
     "name": "Best Friends - Rachael Ray grants",
     "url": "https://bestfriends.org/network/partner-perk/no-kill-excellence-grants"
   },
@@ -19,7 +31,7 @@
     "dates_found": [],
     "hash": "492c42f345d294ed6cbaf0f37e2a6c84c48f89782322a8231312188bcf2378eb",
     "highlights": [],
-    "last_checked": "2026-12-04",
+    "last_checked": "2026-12-05",
     "name": "BISSELL Pet Foundation - grant information",
     "url": "https://www.bissellpetfoundation.org/grant-information/"
   },
@@ -31,6 +43,62 @@
     "name": "CDFA Pet Lover's Spay and Neuter",
     "url": "https://www.cdfa.ca.gov/SpayNeuter/"
   },
+  "cook-county-rebate": {
+    "dates_found": [
+      "January 1, 2026",
+      "December 31, 2025",
+      "March 1, 2026",
+      "March 31, 2026",
+      "May 1, 2026"
+    ],
+    "hash": "1c763e7d6338c7703b3ffe0a76ccbbd81a7572cbae2e263b01bc1945536083c4",
+    "highlights": [],
+    "last_checked": "2026-12-05",
+    "name": "Cook County - spay and neuter rebate",
+    "url": "https://www.cookcountyil.gov/content/spay-and-neuter-rebate-program"
+  },
+  "cook-county-shelter-grant": {
+    "dates_found": [],
+    "hash": "f3a334a1096d1ade2824d327b1b00465f4d9054ddd3e23cbd259616a705b6ce1",
+    "highlights": [],
+    "last_checked": "2026-12-05",
+    "name": "Cook County - animal shelter grant program",
+    "url": "https://cookcountyil.gov/AnimalShelterGrant"
+  },
+  "dupage-foundation": {
+    "dates_found": [
+      "March 7, 2025",
+      "September 5, 2025"
+    ],
+    "hash": "8b56109f637eab06d0fc744ff34be78348fcdb5f859caf02d02953fa786cf332",
+    "highlights": [
+      "on Friday, March 7, 2025.\u200b 2025 Fall Cycle: Applications for Youth Education, Workforce Development, Environment, and Animal Welfare are due by 5:00 p.m."
+    ],
+    "last_checked": "2026-12-05",
+    "name": "DuPage Foundation - Community Impact grant",
+    "url": "https://www.dupagefoundation.org/community-impact-grant/"
+  },
+  "kenneth-scott": {
+    "dates_found": [
+      "December 15, 2026",
+      "January 15, 2027",
+      "April 15, 2027",
+      "May 17, 2027",
+      "July 15, 2027",
+      "August 16, 2027"
+    ],
+    "hash": "1ad5402f3f8abb656047fa06d967b59d110be84da136b5affbaab173ea8470fa",
+    "highlights": [],
+    "last_checked": "2026-12-05",
+    "name": "Kenneth A. Scott Charitable Trust - application",
+    "url": "https://kennethscottcharitabletrust.org/application/"
+  },
+  "lake-county-cf": {
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.lakecountycf.org/how-to-apply/",
+    "last_checked": "2026-12-05",
+    "name": "Lake County Community Foundation - how to apply",
+    "url": "https://www.lakecountycf.org/how-to-apply/"
+  },
   "maryland-mda": {
     "dates_found": [],
     "hash": "4068f8362fd35445f24896461ebdf6d79666046476096ec4f5fa0a2c87cfb847",
@@ -39,17 +107,39 @@
     "name": "Maryland Spay and Neuter Grants Program",
     "url": "https://mda.maryland.gov/spay_neuter_program/Pages/grant-applications.aspx"
   },
+  "pedigree-foundation": {
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.pedigreefoundation.org/",
+    "last_checked": "2026-12-05",
+    "name": "PEDIGREE Foundation",
+    "url": "https://www.pedigreefoundation.org/"
+  },
   "petco-love": {
     "error": "HTTPError: 403 Client Error: Forbidden for url: https://petcolove.org/for-partners/investment-opportunities/",
-    "last_checked": "2026-12-04",
+    "last_checked": "2026-12-05",
     "name": "Petco Love - investment opportunities",
     "url": "https://petcolove.org/for-partners/investment-opportunities/"
+  },
+  "petfinder-foundation": {
+    "dates_found": [],
+    "hash": "b9bd2d81c2e8603da0f304aa188fb9ac2ff8402e3ec59f3459e7b94f3c54ef73",
+    "highlights": [],
+    "last_checked": "2026-12-05",
+    "name": "Petfinder Foundation - apply for a grant",
+    "url": "https://petfinderfoundation.org/for-grantees/apply-for-a-grant/"
+  },
+  "petsmart-adoption-prep": {
+    "dates_found": [],
+    "hash": "3f11ea5d0faf3ec6f2631370601a2d29ee6ee966548c1899d883bd2a52cca9c3",
+    "highlights": [],
+    "last_checked": "2026-12-05",
+    "name": "PetSmart Charities - Adoption Prep grant",
+    "url": "https://petsmartcharities.org/pro/grants/adoption-prep"
   },
   "petsmart-charities": {
     "dates_found": [],
     "hash": "3f11ea5d0faf3ec6f2631370601a2d29ee6ee966548c1899d883bd2a52cca9c3",
     "highlights": [],
-    "last_checked": "2026-12-04",
+    "last_checked": "2026-12-05",
     "name": "PetSmart Charities - grants",
     "url": "https://petsmartcharities.org/grants"
   },
@@ -69,8 +159,20 @@
       "Wrap-up and final report due no later than July 15, 2027 Projects are completed and a brief final report is submitted.",
       "Applications are open now through November 22, 2026 ."
     ],
-    "last_checked": "2026-12-04",
+    "last_checked": "2026-12-05",
     "name": "United Spay Alliance - Summerlee grant page",
     "url": "https://www.unitedspayalliance.org/summerlee-grant/"
+  },
+  "will-county-cf": {
+    "dates_found": [
+      "April 1, 2026"
+    ],
+    "hash": "b9083a66ae7c6b5c2ded973b3d93a30d57818a8513b7dfd1b14e35f26d021def",
+    "highlights": [
+      "Grant Timeline Online Application will be made available April 1, 2026 Grant deadline to apply is June 7 at 11:59pm."
+    ],
+    "last_checked": "2026-12-05",
+    "name": "Community Foundation of Will County - for grant seekers",
+    "url": "https://willcountycf.org/grants/for-grant-seekers/"
   }
 }
