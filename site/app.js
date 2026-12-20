@@ -5,12 +5,15 @@
 const REPO_OVERRIDE = "";
 
 const TABS = [
-  { id: "open", label: "Open now", match: (g) => g.status === "open" || g.status === "closing_soon" },
-  { id: "upcoming", label: "Opening soon", match: (g) => g.status === "upcoming" },
-  { id: "rolling", label: "Year-round", match: (g) => g.status === "rolling" },
-  { id: "tba", label: "Dates not announced", match: (g) => g.status === "tba" },
-  { id: "closed", label: "Past", match: (g) => g.status === "closed" },
-  { id: "all", label: "All", match: () => true },
+  { id: "current", label: "Grants NAWS can apply for", match: (g) => g.status !== "closed" },
+  { id: "closed", label: "Past grants", match: (g) => g.status === "closed" },
+];
+// Headings for the groups in the main list, in the order they appear.
+const GROUPS = [
+  { label: "Open now", hint: "Applications are being accepted.", match: (g) => g.status === "open" || g.status === "closing_soon" },
+  { label: "Opening soon", hint: "Announced or expected; soonest first.", match: (g) => g.status === "upcoming" },
+  { label: "Apply anytime", hint: "No deadline; applications are taken year-round.", match: (g) => g.status === "rolling" },
+  { label: "Dates not announced yet", hint: "Funders NAWS can apply to once they post a window.", match: (g) => g.status === "tba" },
 ];
 
 const FIT_LABELS = {
@@ -31,7 +34,7 @@ const ELIGIBLE_LABELS = {
 };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-const state = { data: null, tab: "open", q: "", fit: "", amount: 0, openId: null };
+const state = { data: null, tab: "current", fit: "", amount: 0, openId: null };
 const $ = (sel, root = document) => root.querySelector(sel);
 
 /* ------------------------------------------------------------ helpers */
@@ -47,6 +50,7 @@ function fmtDate(iso, withYear = true) {
 }
 const money = (n) => "$" + Number(n).toLocaleString("en-US");
 function amountText(g) {
+  if (g.amount_label) return g.amount_label;
   if (g.amount_min && g.amount_max) return `${money(g.amount_min)} to ${money(g.amount_max)}`;
   if (g.amount_max) return `Up to ${money(g.amount_max)}`;
   if (g.amount_min) return `From ${money(g.amount_min)}`;
@@ -291,6 +295,23 @@ function renderCalendar(data) {
     if (iso === data.today) n.setAttribute("aria-label", `${dayNum}, today`);
     cell.appendChild(n);
     const todays = monthEv.filter((e) => e.date === iso);
+    if (todays.length) {
+      cell.classList.add("has-ev");
+      const dots = document.createElement("button");
+      dots.type = "button";
+      dots.className = "cal-dots";
+      dots.setAttribute("aria-label", `${dayNum}: ${todays.map((e) => e.label + ", " + e.g.title).join("; ")}`);
+      for (const e of todays.slice(0, 4)) {
+        const d = document.createElement("i");
+        d.className = `dot dot-${e.kind}` + (e.g.dates_estimated && e.kind !== "milestone" ? " est" : "");
+        dots.appendChild(d);
+      }
+      dots.addEventListener("click", () => {
+        const row = document.getElementById(`ag-${iso}`);
+        if (row) { row.scrollIntoView({ behavior: "smooth", block: "center" }); row.classList.add("flash"); setTimeout(() => row.classList.remove("flash"), 1200); }
+      });
+      cell.appendChild(dots);
+    }
     todays.slice(0, 3).forEach((e) => cell.appendChild(eventChip(e, false)));
     if (todays.length > 3) {
       const more = document.createElement("span");
@@ -310,6 +331,7 @@ function renderCalendar(data) {
   }
   for (const e of monthEv) {
     const li = document.createElement("li");
+    if (!list.querySelector(`#ag-${e.date}`)) li.id = `ag-${e.date}`;
     const d = document.createElement("span");
     d.className = "agenda-date";
     const dt = parseDate(e.date);
@@ -334,31 +356,34 @@ function setupCalendar(data) {
   $("#cal-next").addEventListener("click", () => step(1));
   $("#cal-today").addEventListener("click", () => { cal.y = today.getFullYear(); cal.m = today.getMonth(); renderCalendar(data); });
 
-  // Subscribe links: a hosted https site can be added to Google Calendar as a live feed.
+  // Subscribe panel: the calendar link, with steps for each calendar app.
   const feed = new URL("grants.ics", location.href);
-  const g = $("#gcal-link");
-  if (feed.protocol === "https:") {
-    g.href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent("webcal://" + feed.host + feed.pathname);
-  } else {
-    g.hidden = true;
-  }
+  feed.hash = ""; feed.search = "";
+  const feedUrl = feed.href;
+  $("#feed-url").value = feedUrl;
+  if (feed.protocol === "https:") $("#apple-link").href = "webcal://" + feed.host + feed.pathname;
+  const toggle = $("#sub-toggle"), panel = $("#sub-panel");
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    panel.hidden = open;
+  });
+  $("#feed-copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(feedUrl); toast("Calendar link copied"); }
+    catch { const f = $("#feed-url"); f.focus(); f.select(); toast("Press Ctrl+C or Command+C to copy"); }
+  });
+  $("#feed-url").addEventListener("focus", (e) => e.target.select());
   renderCalendar(data);
 }
 
 /* ------------------------------------------------------------ list */
 function filtered(data) {
-  const q = state.q.trim().toLowerCase();
   const tab = TABS.find((t) => t.id === state.tab);
   return data.grants.filter((g) => {
     if (!tab.match(g)) return false;
     if (state.fit === "review" && g.tnr_fit !== "review") return false;
     if (state.fit && state.fit !== "review" && !(g.focus || []).includes(state.fit)) return false;
     if (state.amount && !((g.amount_max || g.amount_min || 0) >= state.amount)) return false;
-    if (q) {
-      const hay = [g.title, g.funder, g.region, g.notes, g.amount_note, g.naws_note, ...(g.criteria || []),
-        ...(g.focus || []).map(FIT_LABEL_SHORT)].join(" ").toLowerCase();
-      if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
-    }
     return true;
   });
 }
@@ -453,18 +478,33 @@ function renderRow(g) {
 function renderList(data) {
   const list = $("#list");
   const items = filtered(data);
-  list.replaceChildren(...items.map(renderRow));
+  list.replaceChildren();
+  if (state.tab === "current") {
+    for (const grp of GROUPS) {
+      const these = items.filter(grp.match);
+      if (!these.length) continue;
+      const h = document.createElement("li");
+      h.className = "group-head";
+      h.innerHTML = "<h3></h3><p></p>";
+      $("h3", h).textContent = `${grp.label} (${these.length})`;
+      $("p", h).textContent = grp.hint;
+      list.appendChild(h);
+      these.forEach((g) => list.appendChild(renderRow(g)));
+    }
+  } else {
+    items.forEach((g) => list.appendChild(renderRow(g)));
+  }
   const tab = TABS.find((t) => t.id === state.tab);
+  const narrowed = state.fit || state.amount;
   $("#result-count").textContent = items.length
-    ? `Showing ${plural(items.length, "grant")}${state.tab === "all" ? "" : " in " + tab.label.toLowerCase()}.`
+    ? `${plural(items.length, "grant")}${narrowed ? " match your choices" : ""}. Select any grant to see who can apply and why it fits NAWS.`
     : "";
   if (!items.length) {
     const li = document.createElement("li");
     li.className = "empty";
-    const anyFilter = state.q || state.fit || state.amount;
-    li.innerHTML = anyFilter
-      ? `<strong>No grants match these filters.</strong><p>Clear the filters to see everything in this tab.</p><button class="btn" type="button">Clear filters</button>`
-      : `<strong>Nothing in ${tab.label.toLowerCase()} right now.</strong><p>Check "Opening soon," or subscribe to the deadline calendar to hear when windows open.</p>`;
+    li.innerHTML = narrowed
+      ? `<strong>No grants match these choices.</strong><p>Show all grants to see the full list.</p><button class="btn" type="button">Show all grants</button>`
+      : `<strong>No ${tab.label.toLowerCase()} yet.</strong>`;
     const btn = $("button", li);
     if (btn) btn.addEventListener("click", clearFilters);
     list.appendChild(li);
@@ -472,8 +512,8 @@ function renderList(data) {
 }
 
 function clearFilters() {
-  Object.assign(state, { q: "", fit: "", amount: 0 });
-  $("#q").value = ""; $("#fit").value = ""; $("#amount").value = "0";
+  Object.assign(state, { fit: "", amount: 0 });
+  $("#fit").value = ""; $("#amount").value = "0";
   syncHash();
   renderList(state.data);
 }
@@ -481,10 +521,10 @@ function clearFilters() {
 function openGrant(id) {
   const g = state.data.grants.find((x) => x.id === id);
   if (!g) return;
-  const tab = TABS.find((t) => t.id !== "all" && t.match(g));
-  state.tab = tab ? tab.id : "all";
-  Object.assign(state, { q: "", fit: "", amount: 0 });
-  $("#q").value = ""; $("#fit").value = ""; $("#amount").value = "0";
+  const tab = TABS.find((t) => t.match(g));
+  state.tab = tab.id;
+  Object.assign(state, { fit: "", amount: 0 });
+  $("#fit").value = ""; $("#amount").value = "0";
   renderTabs(state.data);
   renderList(state.data);
   const li = document.getElementById(`g-${id}`);
@@ -500,7 +540,6 @@ function openGrant(id) {
 function syncHash() {
   const p = new URLSearchParams();
   if (state.tab !== defaultTab(state.data)) p.set("tab", state.tab);
-  if (state.q) p.set("q", state.q);
   if (state.fit) p.set("fit", state.fit);
   if (state.amount) p.set("min", state.amount);
   const h = p.toString();
@@ -510,27 +549,17 @@ function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   if (p.get("grant")) return p.get("grant");
   if (TABS.some((t) => t.id === p.get("tab"))) state.tab = p.get("tab");
-  state.q = p.get("q") || "";
   state.fit = p.get("fit") || "";
   state.amount = Number(p.get("min") || 0);
   return null;
 }
-function defaultTab(data) {
-  const c = data.counts;
-  if (c.open + c.closing_soon) return "open";
-  if (c.upcoming) return "upcoming";
-  return "all";
+function defaultTab() {
+  return "current";
 }
 
 /* ------------------------------------------------------------ boot */
 function setupFilters(data) {
-  $("#q").value = state.q; $("#fit").value = state.fit; $("#amount").value = String(state.amount);
-
-  let timer;
-  $("#q").addEventListener("input", (e) => {
-    clearTimeout(timer);
-    timer = setTimeout(() => { state.q = e.target.value; syncHash(); renderList(data); }, 120);
-  });
+  $("#fit").value = state.fit; $("#amount").value = String(state.amount);
   $("#fit").addEventListener("change", (e) => { state.fit = e.target.value; syncHash(); renderList(data); });
   $("#amount").addEventListener("change", (e) => { state.amount = Number(e.target.value); syncHash(); renderList(data); });
 }

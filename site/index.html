@@ -32,7 +32,7 @@
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-text">
       <h1 id="hero-title">Grants NAWS can apply for.</h1>
-      <p class="lede">Funding that fits NAWS Humane Society in Mokena: its low-cost clinic, adoptions, and care for cats and dogs. Each grant says why it fits and what to check first. Checked against funder pages every morning.</p>
+      <p class="lede">Funding that fits NAWS Humane Society in Mokena: its low-cost clinic, adoptions, and care for cats and dogs. Every grant is listed below, with why it fits and what to check first. Checked against funder pages every morning.</p>
       <p class="tally" id="tally"></p>
     </div>
     <div class="tag-holder" id="next-tag" aria-live="polite"></div>
@@ -50,9 +50,40 @@
         <h2 id="cal-heading">Grant calendar</h2>
         <p class="muted">Opening days, deadlines and other key dates. Dashed entries are estimates based on past cycles. Select an entry to see the grant.</p>
       </div>
-      <div class="cal-subscribe">
-        <a class="btn primary" id="gcal-link" target="_blank" rel="noopener">Add to Google Calendar</a>
-        <a class="btn" href="grants.ics">Download for Outlook or Apple</a>
+      <button class="btn primary" type="button" id="sub-toggle" aria-expanded="false" aria-controls="sub-panel">Add these dates to your calendar</button>
+    </div>
+    <div class="sub-panel" id="sub-panel" hidden>
+      <p class="sub-lead">Subscribing adds every grant date to your own calendar and keeps it up to date as grants change. Everyone at NAWS can add it.</p>
+      <label class="sub-link">
+        <span>Calendar link</span>
+        <span class="sub-row">
+          <input type="text" id="feed-url" readonly>
+          <button class="btn" type="button" id="feed-copy">Copy link</button>
+        </span>
+      </label>
+      <div class="sub-ways">
+        <div>
+          <h3>Google Calendar</h3>
+          <ol>
+            <li>Copy the calendar link above.</li>
+            <li>On a computer, open <a id="gcal-url" href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener">Google Calendar's "From URL" page</a>.</li>
+            <li>Paste the link and select <b>Add calendar</b>.</li>
+          </ol>
+          <p class="muted">It then shows in the Google Calendar app on your phone too. Google can't add calendars by link from a phone browser. New dates may take a few hours to appear, because Google checks the link on its own schedule.</p>
+        </div>
+        <div>
+          <h3>iPhone, iPad or Mac</h3>
+          <p><a class="btn" id="apple-link" href="grants.ics">Subscribe in Apple Calendar</a></p>
+          <p class="muted">Choose <b>Subscribe</b> when Calendar asks.</p>
+        </div>
+        <div>
+          <h3>Outlook</h3>
+          <ol>
+            <li>Copy the calendar link above.</li>
+            <li>In Outlook, choose <b>Add calendar</b>, then <b>Subscribe from web</b>.</li>
+            <li>Paste the link, name it NAWS grants, and select <b>Import</b>.</li>
+          </ol>
+        </div>
       </div>
     </div>
     <div class="cal-card">
@@ -77,18 +108,15 @@
   </section>
 
   <section class="browse wrap" id="browse" aria-labelledby="browse-title">
-    <h2 id="browse-title" class="visually-hidden">Browse grants</h2>
+    <h2 id="browse-title" class="list-title">Every grant on the list</h2>
     <div class="tabs" role="tablist" id="tabs"></div>
 
-    <div class="filters" role="search">
-      <label class="f-search">
-        <span>Search</span>
-        <input type="search" id="q" placeholder="Funder, program or keyword" autocomplete="off">
-      </label>
+    <div class="filters" role="group" aria-labelledby="narrow-title">
+      <p class="narrow-title" id="narrow-title">Narrow the list (optional)</p>
       <label>
-        <span>Type of grant</span>
+        <span>What it pays for</span>
         <select id="fit">
-          <option value="">Any</option>
+          <option value="">Everything</option>
           <option value="tnr">TNR and community cats</option>
           <option value="spay-neuter">Spay/neuter</option>
           <option value="medical">Medical care and equipment</option>

@@ -15,6 +15,7 @@
 #   closed           true if the cycle ended but no close date was published
 #   milestones       other dates for the calendar: [{date: YYYY-MM-DD, label: ...}]
 #   amount_min / amount_max / amount_note   award size
+#   amount_label     short award text when a range doesn't fit ("$40 per animal")
 #   eligible         applicant types: nonprofit, municipal, rescue, clinic, ...
 #   tnr_fit          direct | eligible | partial  (how squarely TNR fits)
 #   focus            what it pays for: tnr, spay-neuter, medical, adoption,
@@ -193,7 +194,7 @@
   milestones:
     - date: 2027-04-15
       label: Last postmark date for rebate packets
-  amount_max: 40
+  amount_label: $40 per animal
   amount_note: $40 per animal, spay or neuter. Clinics charging less than $40 get $20; under $20, no rebate.
   eligible: [clinic, for-profit-vet]
   tnr_fit: partial

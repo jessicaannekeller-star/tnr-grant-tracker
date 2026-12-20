@@ -12,7 +12,7 @@ A free, self-updating website that tracks grants **NAWS Humane Society** (Mokena
 - **Opens a review issue** on GitHub for each new federal grant or changed funder page, so a person can confirm the details before they go on the site.
 - **Keeps history.** Closed cycles stay in the archive, so you can see when a funder usually opens its window. Upcoming windows projected from past cycles are labeled "Estimated."
 - **Grant calendar:** a month view of opening days, deadlines and other key dates (like full-application due dates), with a list for phones and one-click subscribe in Google Calendar, Outlook or Apple Calendar.
-- **Easy to use:** tabs for open, opening soon, year-round, and past grants; search and filters by type of grant and award size; links you can share for any filtered view or grant; a calendar file for each grant; and a calendar feed (`grants.ics`) of all deadlines you can subscribe to.
+- **Easy to use:** every available grant listed by default, grouped into open now, opening soon, apply anytime and not yet announced, with past grants on their own tab; optional filters by what the grant pays for and award size; links you can share for any filtered view or grant; a calendar file for each grant; and a calendar feed (`grants.ics`) of all deadlines you can subscribe to.
 - **Anyone can contribute:** the "Suggest a grant" link opens a structured GitHub issue form.
 
 ## How it works
