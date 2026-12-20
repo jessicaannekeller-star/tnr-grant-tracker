@@ -21,8 +21,9 @@ DETAIL_URL = "https://www.grants.gov/search-results-detail/{id}"
 # A hit must mention at least one of these to be kept. Broad keywords such
 # as "animal shelter" otherwise pull in unrelated disaster-shelter grants.
 RELEVANT = re.compile(
-    r"\b(cats?|feline|feral|spay|neuter|sterili[sz]|companion animal|"
-    r"animal (shelter|welfare|population))\b",
+    r"\b(spay(ed|ing)?|neuter(ed|ing)?|feral|stray|community cats?|"
+    r"humane societ(y|ies)|animal shelters?|animal rescues?|"
+    r"companion animals?|shelter (animals|pets|dogs|cats))\b",
     re.I,
 )
 
@@ -96,6 +97,11 @@ def is_relevant(hit: dict, detail: dict | None = None) -> bool:
     syn = (detail or {}).get("synopsis") or {}
     text = " ".join([hit.get("title", ""), syn.get("synopsisDesc") or ""])
     return bool(RELEVANT.search(text))
+
+
+def stored_is_relevant(grant: dict) -> bool:
+    """Same test for a grant already saved in discovered.json."""
+    return bool(RELEVANT.search(" ".join([grant.get("title", ""), grant.get("notes", "")])))
 
 
 def search(keywords: Iterable[str], statuses: str, today: date,

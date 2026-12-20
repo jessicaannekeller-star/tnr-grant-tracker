@@ -1,29 +1,27 @@
-# Curated, human-verified grants for animal shelters, rescues and TNR /
-# community-cat programs, with a Chicagoland focus.
+# Grants that NAWS Humane Society (Mokena, Will County, Illinois) can apply for.
 #
-# Each entry is ONE application cycle. When a funder opens a new cycle,
-# add a new entry (keep the old one -- it becomes part of the history/archive).
+# Each entry is ONE application cycle. When a funder opens a new cycle, add a
+# new entry and keep the old one: it becomes part of the archive.
 #
 # Fields
-#   id            unique slug (funder-program-year)
-#   title         program name as the funder writes it
-#   funder        organization giving the money
-#   url           official page (not an aggregator) whenever possible
-#   region        "National" or a US state name
-#   open_date     YYYY-MM-DD the window opens (omit if rolling/unknown)
-#   close_date    YYYY-MM-DD the window closes (omit if rolling/unknown)
-#   dates_estimated  true if dates are projected from past cycles, not announced
-#   rolling       true if applications are accepted year-round
-#   amount_min / amount_max   USD per award (omit if not published)
-#   amount_note   free text when a range doesn't tell the whole story
-#   eligible      list of applicant types: nonprofit, municipal, rescue,
-#                 clinic, tribal, for-profit-vet, fiscal-sponsor
-#   tnr_fit       direct | eligible | partial  (how squarely TNR fits)
-#   focus         what the money is for: tnr, spay-neuter, adoption, medical,
-#                 dogs, shelter-operations, capital
-#   criteria      bullet list of key requirements
-#   notes         anything else worth knowing
-#   verified      YYYY-MM-DD a human last checked this against the source
+#   id               unique slug (funder-program-year)
+#   title, funder    program name and who gives the money
+#   url              the funder's official page (not an aggregator)
+#   region           "National", or the county it is limited to
+#   open_date        YYYY-MM-DD the window opens (leave out if rolling/unknown)
+#   close_date       YYYY-MM-DD the window closes (leave out if rolling/unknown)
+#   dates_estimated  true if dates are projected from past cycles
+#   rolling          true if applications are accepted year-round
+#   closed           true if the cycle ended but no close date was published
+#   milestones       other dates for the calendar: [{date: YYYY-MM-DD, label: ...}]
+#   amount_min / amount_max / amount_note   award size
+#   eligible         applicant types: nonprofit, municipal, rescue, clinic, ...
+#   tnr_fit          direct | eligible | partial  (how squarely TNR fits)
+#   focus            what it pays for: tnr, spay-neuter, medical, adoption,
+#                    dogs, shelter-operations, capital
+#   naws_note        why it fits NAWS, or what NAWS needs to check first
+#   criteria, notes  key requirements and anything else worth knowing
+#   verified         YYYY-MM-DD a person last checked it against the source
 
 - id: summerlee-sustainable-solutions-2026
   title: Summerlee Sustainable Solutions Grant
@@ -38,6 +36,7 @@
   eligible: [nonprofit, municipal, fiscal-sponsor]
   tnr_fit: direct
   focus: [tnr, spay-neuter]
+  naws_note: Only fits if NAWS runs or plans a community cat (TNR) program.
   criteria:
     - 501(c)(3), municipal entity, or fiscally sponsored
     - Active or planned community cat program
@@ -60,6 +59,7 @@
   eligible: [nonprofit, municipal, fiscal-sponsor]
   tnr_fit: direct
   focus: [tnr, spay-neuter]
+  naws_note: Only fits if NAWS runs or plans a community cat (TNR) program.
   criteria:
     - Active or planned community cat program
   notes: Launch cycle of the program, announced July 1, 2025.
@@ -74,10 +74,11 @@
   close_date: 2026-06-26
   amount_min: 10000
   amount_max: 500000
-  amount_note: "Spay/neuter: $10k-$100k for Increasing Surgeries or Special Projects, $100k-$500k for Major Capital Projects. Shelter categories included Critical Shelter Infrastructure ($25k-$100k) and Strengthening Shelter Essentials."
+  amount_note: 'Spay/neuter: $10k-$100k for Increasing Surgeries or Special Projects, $100k-$500k for Major Capital Projects. Shelter categories included Critical Shelter Infrastructure ($25k-$100k) and Strengthening Shelter Essentials.'
   eligible: [nonprofit, municipal, tribal, for-profit-vet]
   tnr_fit: eligible
   focus: [spay-neuter, shelter-operations, capital]
+  naws_note: A strong fit for the NAWS low-cost clinic (Increasing Surgeries). NAWS must report its data to Shelter Animals Count.
   criteria:
     - Offer or facilitate affordable spay/neuter for owned, shelter, and/or community cats and dogs
     - Shelters and rescues must report to Shelter Animals Count (SAC)
@@ -94,18 +95,22 @@
   url: https://bestfriends.org/network/partner-perk/no-kill-excellence-grants
   region: National
   open_date: 2026-09-14
+  close_date: 2026-10-14
+  milestones:
+    - date: 2026-12-16
+      label: Full application due (invited groups)
   amount_max: 60000
   amount_note: No-Kill Excellence up to $60,000, capped at 10% of operating budget.
   eligible: [nonprofit, municipal]
   tnr_fit: eligible
   focus: [shelter-operations, adoption, tnr]
+  naws_note: Requires Best Friends Network membership and data reported to the Shelter Pet Data Alliance.
   criteria:
     - Best Friends Network partner
     - Data reported in Shelter Pet Data Alliance (monthly Jan 2025-Aug 2026) or annual community data
     - No-Kill Excellence requires a verified 90% save rate; Save Them All is for shelters below 90%
     - Targeted TNR and return-to-field projects fit the program priorities
     - Funds spent within one year; US only
-  close_date: 2026-10-14
   notes: Letters of interest were due October 14, 2026. Invited applicants submit the full grant application by December 16, 2026; final decisions end of December.
   verified: 2026-12-04
 
@@ -119,6 +124,7 @@
   eligible: [nonprofit, municipal, rescue]
   tnr_fit: partial
   focus: [spay-neuter]
+  naws_note: The NAWS clinic could apply to be a host organization. Requires BISSELL Partners for Pets membership.
   criteria:
     - Must be an approved Partners for Pets member
     - Apply to become a Host Organization (fixthefuture@bissellpetfoundation.org)
@@ -136,6 +142,7 @@
   eligible: [nonprofit, municipal, clinic]
   tnr_fit: direct
   focus: [spay-neuter, tnr, medical]
+  naws_note: Fits the NAWS low-cost spay/neuter clinic.
   criteria:
     - Spay/neuter clinics, full-service low-cost providers and TNR groups
     - Submit an Annual Data Report in the Petco Love Partner Portal before applying
@@ -153,6 +160,7 @@
   eligible: [nonprofit, municipal, clinic]
   tnr_fit: direct
   focus: [spay-neuter, tnr, medical]
+  naws_note: Fits the NAWS low-cost spay/neuter clinic.
   criteria:
     - Spay/neuter clinics, full-service low-cost providers and TNR groups
     - Annual Data Report submitted in the Petco Love Partner Portal
@@ -168,115 +176,56 @@
   eligible: [nonprofit]
   tnr_fit: partial
   focus: [medical, spay-neuter]
+  naws_note: Only if the clinic's work is part of a broader low-cost vet care program; this doesn't fund spay/neuter alone.
   criteria:
     - Holistic access-to-care programs; may include spay/neuter
     - Does NOT fund spay/neuter-only programs
   notes: Useful if your TNR work is part of a broader low-cost vet care program.
   verified: 2026-12-04
 
-# ------------------------------------------------------------------
-# Chicagoland and Illinois
-# ------------------------------------------------------------------
-
 - id: cook-county-spay-neuter-rebate-2027
-  title: Cook County Spay and Neuter Rebate Program (February 2027)
+  title: Cook County Spay and Neuter Rebate (2027)
   funder: Cook County Department of Animal and Rabies Control
   url: https://www.cookcountyil.gov/content/spay-and-neuter-rebate-program
   region: Cook County, IL
-  open_date: 2027-02-01
-  close_date: 2027-02-28
-  dates_estimated: true
-  amount_note: The county has covered up to $40 per spay or neuter; the rebate goes to the veterinary clinic.
+  open_date: 2027-03-01
+  close_date: 2027-03-31
+  milestones:
+    - date: 2027-04-15
+      label: Last postmark date for rebate packets
+  amount_max: 40
+  amount_note: $40 per animal, spay or neuter. Clinics charging less than $40 get $20; under $20, no rebate.
   eligible: [clinic, for-profit-vet]
   tnr_fit: partial
   focus: [spay-neuter]
+  naws_note: The NAWS clinic can claim it for pets that belong to Cook County residents.
   criteria:
-    - Runs during February only (it has occasionally been extended)
-    - Veterinary hospitals and clinics apply for the rebate with the county's form and a W-9
-    - Pets must belong to Cook County residents and have a current Cook County rabies tag (vaccination the day of surgery is allowed)
-  notes: A discount for owned pets, not a grant to TNR groups, but useful if your clinic partners can claim it. Recurs every February; dates are estimated until the county announces them.
-  verified: 2026-12-04
-
-- id: cook-county-animal-shelter-grant
-  title: Housing Cook County's Animals (Animal Shelter Grant Program)
-  funder: Cook County Department of Animal and Rabies Control
-  url: https://cookcountyil.gov/AnimalShelterGrant
-  region: Cook County, IL
-  amount_note: An $8 million program in total, for planning and building shelter space.
-  eligible: [nonprofit, municipal]
-  tnr_fit: partial
-  focus: [capital]
-  criteria:
-    - Non-profit and governmental animal shelters in Cook County
-    - Covers planning and construction to expand shelter capacity
-  notes: The county isn't accepting applications right now. The daily page check will flag it if that changes.
-  verified: 2026-12-04
-
-- id: dupage-community-impact-2026
-  title: DuPage Foundation Community Impact Grant, fall cycle (animal welfare)
-  funder: DuPage Foundation
-  url: https://www.dupagefoundation.org/community-impact-grant/
-  region: DuPage County, IL
-  close_date: 2026-09-04
-  amount_note: Not published; request only what the project needs. Past animal welfare awards include $15,000 to Feral Fixers (2022).
-  eligible: [nonprofit]
-  tnr_fit: eligible
-  focus: [shelter-operations]
-  criteria:
-    - 501(c)(3) that primarily serves DuPage County (at least 50% DuPage residents, a DuPage facility, or a demonstrated DuPage presence)
-    - Animal welfare is in the fall cycle, for programs that support the well-being of domestic animals
-    - One-year awards
-  notes: Questions to Barb Szczepaniak, barb@dupagefoundation.org, 630.598.5280.
-  closed: true
-  verified: 2026-12-04
-
-- id: dupage-community-impact-2027
-  title: DuPage Foundation Community Impact Grant, fall cycle (animal welfare) 2027
-  funder: DuPage Foundation
-  url: https://www.dupagefoundation.org/community-impact-grant/
-  region: DuPage County, IL
-  open_date: 2027-05-17
-  close_date: 2027-09-03
-  dates_estimated: true
-  amount_note: Not published.
-  eligible: [nonprofit]
-  tnr_fit: eligible
-  focus: [shelter-operations]
-  criteria:
-    - 501(c)(3) that primarily serves DuPage County
-    - Animal welfare is in the fall cycle
-  notes: Estimated from 2025, when the fall application opened in mid-May and was due September 5.
-  verified: 2026-12-04
-
-- id: lake-county-cf-animal-welfare
-  title: Lake County Community Foundation Fall Grant (Animal Welfare / Lake County Humane Society Fund)
-  funder: The Lake County Community Foundation
-  url: https://www.lakecountycf.org/how-to-apply/
-  region: Lake County, IL
-  amount_note: Past animal welfare awards were about $4,000 to $10,000.
-  eligible: [nonprofit]
-  tnr_fit: eligible
-  focus: [shelter-operations, tnr]
-  criteria:
-    - Organizations serving animals in Lake County, Illinois
-    - Priority for new or innovative approaches, and for needs where the applicant is the only provider in the area
-  notes: Has funded community cat work before (Fat Cat Rescue and Spay and Stay, $7,000 each, for feral and stray cats in 2018). The fall cycle used to open in August and moved to October in 2025, so dates aren't shown until the foundation posts them.
-  verified: 2026-12-04
+    - Pets of Cook County residents only, with a current rabies vaccination and Cook County rabies tag (vaccination the day of surgery is allowed)
+    - The $40 must come off the invoice, marked "COOK COUNTY REBATE/DISCOUNT"; account credits are not accepted
+    - Forms signed by the veterinarian with the rabies certificate attached, mailed together in one packet
+  notes: The dates above are the window for mailing rebate packets. The county describes the program as running in February, so check which surgery dates qualify. Payments start May 1, 2027.
+  verified: 2026-12-20
 
 - id: kenneth-scott-charitable-trust
-  title: Kenneth A. Scott Charitable Trust Animal Welfare Grants
+  title: Kenneth A. Scott Charitable Trust Animal Welfare Grants (spring 2027 cycle)
   funder: Kenneth A. Scott Charitable Trust (a KeyBank trust)
   url: https://kennethscottcharitabletrust.org/application/
-  region: Ohio and select Great Lakes counties
+  region: Illinois (select counties)
+  close_date: 2027-04-15
+  milestones:
+    - date: 2027-05-17
+      label: Full application due (if invited)
   eligible: [nonprofit, clinic]
   tnr_fit: eligible
   focus: [spay-neuter, tnr, medical, adoption]
+  naws_note: Check the trust's county eligibility list to confirm Will County qualifies before writing a letter of inquiry.
   criteria:
-    - Companion-animal and wildlife organizations in Ohio and select counties of neighboring states
-    - Spay/neuter and trap-neuter-return are listed funding areas
-    - Letter of inquiry first, through the trust's online portal
-  notes: Grant databases list Illinois organizations as eligible, but the trust's own site only says select counties outside Ohio. Confirm your county before applying. One listing shows a letter of inquiry due December 15, 2026.
-  verified: 2026-12-04
+    - Companion-animal and wildlife organizations in Ohio and selected counties of Indiana, Illinois, Michigan, Pennsylvania, New York and Wisconsin
+    - Funds adoption, fostering and behavior training; medical and wellness care; spay/neuter for pets and feral animals; and equipment that directly affects animal care
+    - Does not fund capital projects, general operating support or multi-year requests
+    - Letter of inquiry first; a full application only if invited
+  notes: Three cycles a year. Letters of inquiry are due December 15, April 15 and July 15; ones that arrive late are held for the next cycle. Decisions are made in March, August and November.
+  verified: 2026-12-20
 
 - id: will-county-cf-community-partner-2026
   title: Community Foundation of Will County - Community Partner Grants (2026)
@@ -289,6 +238,7 @@
   eligible: [nonprofit]
   tnr_fit: partial
   focus: [shelter-operations]
+  naws_note: NAWS is in Will County. Call the foundation first, because animal welfare isn't one of its named priorities.
   criteria:
     - 501(c)(3) located in Will County or serving a significant number of Will County residents
     - Stated priorities are health, education, human services and the arts; animal welfare isn't named, so call the foundation before applying
@@ -306,6 +256,7 @@
   eligible: [nonprofit]
   tnr_fit: partial
   focus: [shelter-operations]
+  naws_note: NAWS is in Will County. Call the foundation first, because animal welfare isn't one of its named priorities.
   criteria:
     - 501(c)(3) located in Will County or serving a significant number of Will County residents
     - Ask the foundation whether an animal welfare project fits its priorities
@@ -322,6 +273,7 @@
   eligible: [nonprofit, rescue, municipal]
   tnr_fit: partial
   focus: [adoption, medical]
+  naws_note: NAWS lists its pets on Petfinder, which is the main requirement.
   criteria:
     - Active Petfinder member in good standing, with up-to-date adoptable pet listings
     - EIN, recent Form 990, and average monthly intake, adoption and euthanasia numbers
@@ -339,6 +291,7 @@
   eligible: [nonprofit, rescue, municipal]
   tnr_fit: partial
   focus: [adoption]
+  naws_note: NAWS cats are housed at the PetSmart in Mokena, so NAWS likely qualifies as an in-store adoption partner.
   criteria:
     - Approved, active PetSmart Charities in-store adoption partner
     - Minimum in-store adoptions for your cohort, processed through AME
@@ -356,16 +309,13 @@
   eligible: [nonprofit, rescue, municipal]
   tnr_fit: partial
   focus: [adoption]
+  naws_note: NAWS cats are housed at the PetSmart in Mokena, so NAWS likely qualifies as an in-store adoption partner.
   criteria:
     - Approved, active PetSmart Charities in-store adoption partner
     - Minimum in-store adoptions for your cohort
     - Confirmed support from your PetSmart store team
   notes: PetSmart Charities says the next application opens in September 2027; the exact day and deadline aren't posted yet. The 2026 window ran September 8 to October 2.
   verified: 2026-12-04
-
-# ------------------------------------------------------------------
-# General shelter grants (dogs and cats, medical, adoption, operations)
-# ------------------------------------------------------------------
 
 - id: petco-love-animal-welfare-orgs-2026
   title: Petco Love Animal Welfare Organizations grants (2026)
@@ -377,6 +327,7 @@
   eligible: [nonprofit, municipal, rescue]
   tnr_fit: partial
   focus: [shelter-operations, adoption]
+  naws_note: Fits NAWS as a sheltering and adoption organization.
   criteria:
     - For organizations whose primary purpose is sheltering and adoptions
     - Annual Data Report submitted in the Petco Love Partner Portal
@@ -394,6 +345,7 @@
   eligible: [nonprofit, municipal, rescue]
   tnr_fit: partial
   focus: [shelter-operations, adoption]
+  naws_note: Fits NAWS as a sheltering and adoption organization. The Annual Data Report has to be in before the window opens.
   criteria:
     - For organizations whose primary purpose is sheltering and adoptions
     - Annual Data Report submitted in the Petco Love Partner Portal before the window opens
@@ -412,6 +364,7 @@
   eligible: [nonprofit, clinic]
   tnr_fit: partial
   focus: [medical]
+  naws_note: Fits if the NAWS clinic holds free vaccine events.
   criteria:
     - Organizations offering free vaccine services to communities in need
     - Annual Data Report submitted in the Petco Love Partner Portal
@@ -430,6 +383,7 @@
   eligible: [nonprofit, rescue]
   tnr_fit: partial
   focus: [dogs, adoption, medical]
+  naws_note: For NAWS's dog program.
   criteria:
     - 501(c)(3) shelters and foster-based rescues in the US, including municipal shelters with a "Friends of" 501(c)(3)
     - Projects must help dogs
@@ -446,6 +400,7 @@
   eligible: [nonprofit, municipal]
   tnr_fit: partial
   focus: [medical]
+  naws_note: Fits the NAWS clinic's low-cost care for owned pets.
   criteria:
     - 501(c)(3) or government agency providing affordable veterinary care to owned pets of low-income families
     - Can't receive Banfield funding three years in a row
@@ -463,6 +418,7 @@
   eligible: [nonprofit, municipal, rescue]
   tnr_fit: partial
   focus: [medical, adoption]
+  naws_note: For a NAWS pet whose medical needs are delaying its adoption.
   criteria:
     - Approved BISSELL Partners for Pets member
     - For an individual shelter pet whose medical needs are keeping it from being adopted
@@ -480,6 +436,7 @@
   eligible: [nonprofit, municipal]
   tnr_fit: partial
   focus: [medical, capital]
+  naws_note: For NAWS clinic equipment.
   criteria:
     - Nonprofit animal welfare organizations or government animal service agencies
     - Equipment for on-site shelter clinics, low-cost practices, mobile units or pop-up clinics

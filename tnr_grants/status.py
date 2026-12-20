@@ -62,6 +62,10 @@ def enrich(grant: dict, today: date) -> dict:
         d = to_date(g.get(key))
         g[key] = d.isoformat() if d else None
     status = compute_status(g, today)
+    g["milestones"] = [
+        {"date": to_date(m["date"]).isoformat(), "label": m["label"]}
+        for m in (g.get("milestones") or [])
+    ]
     g["status"] = status
     g["status_label"] = STATUS_LABELS[status]
     g["days_to_open"] = days_between(today, to_date(g["open_date"]))

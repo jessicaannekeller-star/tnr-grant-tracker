@@ -58,25 +58,47 @@ def test_real_grants_yaml_is_valid():
     ({"id": "x", "title": "t", "funder": "f", "url": "u"}, "missing region"),
     ({"id": "x", "title": "t", "funder": "f", "url": "u", "region": "r",
       "open_date": "2026-02-01", "close_date": "2026-01-01"}, "before"),
+    ({"id": "x", "title": "t", "funder": "f", "url": "u", "region": "r",
+      "focus": ["cats"]}, "unknown focus"),
 ])
 def test_validate_rejects_bad_entries(bad, msg):
     with pytest.raises(b.DataError, match=msg):
         b.validate([bad])
 
 
-def test_ics_has_deadlines_and_skips_closed():
+def test_ics_has_deadlines_history_and_milestones():
     gs = [enrich(g, TODAY) for g in [
         {"id": "up", "title": "Upcoming, with comma", "funder": "F", "url": "https://x",
-         "region": "National", "open_date": "2026-12-20", "close_date": "2027-01-20"},
+         "region": "National", "open_date": "2026-12-20", "close_date": "2027-01-20",
+         "milestones": [{"date": "2027-02-10", "label": "Full application due"}]},
         {"id": "old", "title": "Old", "funder": "F", "url": "https://x",
          "region": "National", "open_date": "2025-01-01", "close_date": "2025-02-01"},
+        {"id": "roll", "title": "Rolling", "funder": "F", "url": "https://x",
+         "region": "National", "rolling": True},
     ]]
     ics = b.to_ics(gs, "20261204T000000Z")
     assert "UID:up-open@tnr-grant-tracker" in ics
     assert "DTSTART;VALUE=DATE:20270120" in ics
     assert "Upcoming\\, with comma" in ics
-    assert "old-close" not in ics
+    assert "SUMMARY:Full application due: Upcoming" in ics
+    assert "UID:old-close@tnr-grant-tracker" in ics   # history kept
+    assert "roll-" not in ics                         # no dates to show
     assert all(len(line.encode()) <= 75 for line in ics.split("\r\n"))
+
+
+def test_milestone_needs_date_and_label():
+    with pytest.raises(b.DataError, match="milestone"):
+        b.validate([{"id": "x", "title": "t", "funder": "f", "url": "u", "region": "r",
+                     "milestones": [{"date": "2027-01-01"}]}])
+
+
+def test_unrelated_federal_grants_are_hidden():
+    from tnr_grants.collectors.grants_gov import stored_is_relevant
+    assert stored_is_relevant({"title": "Community Cat Spay/Neuter Pilot", "notes": ""})
+    assert not stored_is_relevant({"title": "Computational and Data-Enabled Science",
+                                   "notes": "Large-scale simulations and data."})
+    assert not stored_is_relevant({"title": "Animal and Veterinary Innovation Centers",
+                                   "notes": "Partnerships for FDA's Center for Veterinary Medicine."})
 
 
 # ------------------------------------------------------------------ grants.gov

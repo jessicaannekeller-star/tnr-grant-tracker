@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chicagoland Shelter and TNR Grants</title>
-<meta name="description" content="Grants for animal shelters, rescues and TNR groups in Chicago and the suburbs: local, Illinois and national programs. Updated every day.">
+<title>NAWS Grant Tracker</title>
+<meta name="description" content="Grants that NAWS Humane Society in Mokena, Illinois can apply for, with a calendar of openings and deadlines. Updated every day.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 28 L9 4 L16 12 L23 4 L28 28 Z' fill='%231E3B33'/%3E%3Cpath d='M9 4 L4 9 L5 4 Z' fill='%23E9EEE8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,10 +19,10 @@
   <div class="wrap top-row">
     <a class="brand" href="./">
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 L9 4 L16 12 L23 4 L28 28 Z"/><path class="tip" d="M9 4 L4 9 L5 4 Z"/></svg>
-      Shelter and TNR Grants
+      NAWS Grant Tracker
     </a>
     <nav class="top-links" aria-label="Site">
-      <a href="grants.ics" id="cal-link">Subscribe to deadlines</a>
+      <a href="#cal-heading">Calendar</a>
       <a href="#" id="suggest-link" target="_blank" rel="noopener">Suggest a grant</a>
     </nav>
   </div>
@@ -31,8 +31,8 @@
 <main>
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-text">
-      <h1 id="hero-title">Grants for Chicagoland shelters and community cats.</h1>
-      <p class="lede">Funding for shelters, rescues, spay/neuter clinics and TNR groups in Chicago and the suburbs: Will, Cook, DuPage and Lake County programs, plus national grants for cats and dogs. Checked against funder pages every morning.</p>
+      <h1 id="hero-title">Grants NAWS can apply for.</h1>
+      <p class="lede">Funding that fits NAWS Humane Society in Mokena: its low-cost clinic, adoptions, and care for cats and dogs. Each grant says why it fits and what to check first. Checked against funder pages every morning.</p>
       <p class="tally" id="tally"></p>
     </div>
     <div class="tag-holder" id="next-tag" aria-live="polite"></div>
@@ -44,12 +44,36 @@
     <ul id="alert-list"></ul>
   </section>
 
-  <section class="timeline-section wrap" aria-labelledby="tl-title">
-    <div class="section-head">
-      <h2 id="tl-title">Application windows</h2>
-      <p class="muted">Three months back to nine months ahead. Hatched bars are estimates based on past cycles.</p>
+  <section class="calendar-section wrap" aria-labelledby="cal-heading">
+    <div class="cal-top">
+      <div>
+        <h2 id="cal-heading">Grant calendar</h2>
+        <p class="muted">Opening days, deadlines and other key dates. Dashed entries are estimates based on past cycles. Select an entry to see the grant.</p>
+      </div>
+      <div class="cal-subscribe">
+        <a class="btn primary" id="gcal-link" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <a class="btn" href="grants.ics">Download for Outlook or Apple</a>
+      </div>
     </div>
-    <div class="timeline" id="timeline" role="img" aria-label="Timeline of grant application windows"></div>
+    <div class="cal-card">
+      <div class="cal-nav">
+        <h3 id="cal-title" aria-live="polite"></h3>
+        <div class="cal-buttons">
+          <button class="btn" type="button" id="cal-prev">Previous month</button>
+          <button class="btn" type="button" id="cal-today">This month</button>
+          <button class="btn" type="button" id="cal-next">Next month</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-grid" role="grid" aria-labelledby="cal-title"></div>
+      <div class="cal-legend">
+        <span><i class="k-close"></i>Deadline</span>
+        <span><i class="k-open"></i>Opens</span>
+        <span><i class="k-milestone"></i>Other key date</span>
+        <span><i class="k-est"></i>Estimated</span>
+      </div>
+      <h3 class="agenda-title" id="cal-agenda-title"></h3>
+      <ol class="cal-agenda" id="cal-agenda"></ol>
+    </div>
   </section>
 
   <section class="browse wrap" id="browse" aria-labelledby="browse-title">
@@ -59,11 +83,7 @@
     <div class="filters" role="search">
       <label class="f-search">
         <span>Search</span>
-        <input type="search" id="q" placeholder="Funder, program, state, keyword" autocomplete="off">
-      </label>
-      <label>
-        <span>Where</span>
-        <select id="region"><option value="">Anywhere</option></select>
+        <input type="search" id="q" placeholder="Funder, program or keyword" autocomplete="off">
       </label>
       <label>
         <span>Type of grant</span>
@@ -101,6 +121,7 @@
       <h2>How this stays current</h2>
       <p>Every morning a Python job searches Grants.gov for federal animal welfare funding, checks each funder's page for changes, and recalculates which windows are open. Grants marked "Estimated" are projected from earlier cycles until the funder announces dates.</p>
       <p>Always confirm details on the funder's page before you apply.</p>
+      <p>Built for NAWS Humane Society, Mokena, Illinois.</p>
     </div>
     <div>
       <h2>Pages checked daily</h2>
@@ -121,6 +142,7 @@
       <span class="state"><span class="chip"></span><span class="count"></span></span>
     </button>
     <div class="grant-body" hidden>
+      <p class="naws"></p>
       <dl class="facts"></dl>
       <div class="crit"><h3>Who can apply</h3><ul></ul></div>
       <p class="notes"></p>

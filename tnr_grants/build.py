@@ -10,6 +10,7 @@ from pathlib import Path
 
 import yaml
 
+from .collectors.grants_gov import stored_is_relevant
 from .collectors.page_watch import recent_alerts
 from .status import STATUS_ORDER, enrich, sort_key
 
@@ -18,6 +19,7 @@ DATA = ROOT / "data"
 SITE = ROOT / "site"
 
 REQUIRED = ("id", "title", "funder", "url", "region")
+FOCUS = {"tnr", "spay-neuter", "medical", "adoption", "dogs", "shelter-operations", "capital"}
 
 
 class DataError(ValueError):
@@ -49,14 +51,23 @@ def validate(grants: list[dict]) -> None:
         o, c = g.get("open_date"), g.get("close_date")
         if o and c and str(c) < str(o):
             raise DataError(f"{where}: close_date is before open_date")
+        for m in g.get("milestones") or []:
+            if not m.get("date") or not m.get("label"):
+                raise DataError(f"{where}: each milestone needs a date and a label")
+        bad = set(g.get("focus") or []) - FOCUS
+        if bad:
+            raise DataError(f"{where}: unknown focus {', '.join(sorted(bad))}")
         lo, hi = g.get("amount_min"), g.get("amount_max")
         if lo and hi and hi < lo:
             raise DataError(f"{where}: amount_max is below amount_min")
 
 
 def assemble(curated: list[dict], discovered: list[dict], watch_state: dict,
-             today: date) -> dict:
+             today: date, watched_ids: set[str] | None = None) -> dict:
     validate(curated)
+    discovered = [g for g in discovered if stored_is_relevant(g)]
+    if watched_ids is not None:  # drop pages no longer in sources.yaml
+        watch_state = {k: v for k, v in watch_state.items() if k in watched_ids}
     grants = [enrich(g, today) for g in curated + discovered]
     grants.sort(key=sort_key)
     counts = {s: sum(g["status"] == s for g in grants) for s in STATUS_ORDER}
@@ -96,18 +107,21 @@ def _fold(line: str) -> str:
 
 def to_ics(grants: list[dict], stamp: str) -> str:
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0",
-             "PRODID:-//TNR Grant Tracker//EN", "CALSCALE:GREGORIAN",
-             "X-WR-CALNAME:TNR grant deadlines"]
+             "PRODID:-//NAWS Grant Tracker//EN", "CALSCALE:GREGORIAN",
+             "X-WR-CALNAME:NAWS grant deadlines"]
+    # Past cycles stay in the feed so a subscribed calendar keeps the history.
     for g in grants:
-        if g["status"] == "closed" or g.get("rolling"):
+        if g.get("rolling"):
             continue
         events = []
-        if g.get("open_date") and g["status"] == "upcoming":
+        if g.get("open_date"):
             events.append(("open", g["open_date"], f"Opens: {g['title']}"))
         if g.get("close_date"):
             events.append(("close", g["close_date"], f"Deadline: {g['title']}"))
+        for i, m in enumerate(g.get("milestones") or []):
+            events.append((f"m{i}", m["date"], f"{m['label']}: {g['title']}"))
         for kind, day, summary in events:
-            if g.get("dates_estimated"):
+            if g.get("dates_estimated") and not kind.startswith("m"):
                 summary += " (estimated)"
             ymd = day.replace("-", "")
             next_day = date.fromordinal(date.fromisoformat(day).toordinal() + 1)
@@ -136,6 +150,7 @@ def build(today: date | None = None, inline_html: Path | None = None) -> dict:
         discovered=load_json(DATA / "discovered.json", []),
         watch_state=load_json(DATA / "page_watch.json", {}),
         today=today,
+        watched_ids={w["id"] for w in (load_yaml(DATA / "sources.yaml") or {}).get("watch", [])},
     )
     (SITE / "data").mkdir(parents=True, exist_ok=True)
     (SITE / "data" / "grants.json").write_text(

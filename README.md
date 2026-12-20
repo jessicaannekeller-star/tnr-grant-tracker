@@ -1,6 +1,6 @@
-# TNR Grant Tracker
+# NAWS Grant Tracker
 
-A free, self-updating website that tracks grants for **trap-neuter-return (TNR)** and community cat programs: what's open now, what opens next, what's year-round, and the past cycles. It's for rescuers, colony caretakers, and small nonprofits who don't have time to check a dozen funder websites every week.
+A free, self-updating website that tracks grants **NAWS Humane Society** (Mokena, Will County, Illinois) can apply for: what's open now, what opens next, what's year-round, and past cycles, with a month-by-month calendar of openings and deadlines. Each grant says why it fits NAWS and what to check first.
 
 **Live site:** `https://<your-username>.github.io/tnr-grant-tracker/`
 
@@ -11,7 +11,8 @@ A free, self-updating website that tracks grants for **trap-neuter-return (TNR)*
 - **Watches funder websites.** Most private funders (Petco Love, PetSmart Charities, state agriculture departments) have no API. The pipeline fingerprints each funder page's visible text and flags it when the text changes. It also pulls out any sentences that mention deadlines.
 - **Opens a review issue** on GitHub for each new federal grant or changed funder page, so a person can confirm the details before they go on the site.
 - **Keeps history.** Closed cycles stay in the archive, so you can see when a funder usually opens its window. Upcoming windows projected from past cycles are labeled "Estimated."
-- **Easy to use:** tabs for open, opening soon, year-round, and past grants; search and filters by state, TNR fit, and award size; a 12-month timeline of application windows; links you can share for any filtered view or grant; a calendar file for each grant; and a calendar feed (`grants.ics`) of all deadlines you can subscribe to.
+- **Grant calendar:** a month view of opening days, deadlines and other key dates (like full-application due dates), with a list for phones and one-click subscribe in Google Calendar, Outlook or Apple Calendar.
+- **Easy to use:** tabs for open, opening soon, year-round, and past grants; search and filters by type of grant and award size; links you can share for any filtered view or grant; a calendar file for each grant; and a calendar feed (`grants.ics`) of all deadlines you can subscribe to.
 - **Anyone can contribute:** the "Suggest a grant" link opens a structured GitHub issue form.
 
 ## How it works

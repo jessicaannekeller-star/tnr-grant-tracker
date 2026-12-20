@@ -31,7 +31,7 @@ const ELIGIBLE_LABELS = {
 };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-const state = { data: null, tab: "open", q: "", region: "", fit: "", amount: 0, openId: null };
+const state = { data: null, tab: "open", q: "", fit: "", amount: 0, openId: null };
 const $ = (sel, root = document) => root.querySelector(sel);
 
 /* ------------------------------------------------------------ helpers */
@@ -122,11 +122,12 @@ function icsFor(g) {
   const ev = [];
   if (g.open_date && g.status === "upcoming") ev.push(["open", g.open_date, "Opens: "]);
   if (g.close_date) ev.push(["close", g.close_date, "Deadline: "]);
+  (g.milestones || []).forEach((m, i) => ev.push([`m${i}`, m.date, m.label + ": "]));
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TNR Grant Tracker//EN"];
   for (const [kind, iso, prefix] of ev) {
     lines.push("BEGIN:VEVENT", `UID:${g.id}-${kind}@tnr-grant-tracker`, `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${ymd(iso)}`, `DTEND;VALUE=DATE:${next(iso)}`,
-      `SUMMARY:${esc(prefix + g.title + (g.dates_estimated ? " (estimated)" : ""))}`,
+      `SUMMARY:${esc(prefix + g.title + (g.dates_estimated && !kind.startsWith("m") ? " (estimated)" : ""))}`,
       `DESCRIPTION:${esc(g.funder + "\n" + g.url)}`, `URL:${g.url}`, "END:VEVENT");
   }
   lines.push("END:VCALENDAR");
@@ -220,90 +221,128 @@ function renderFooter(data) {
   else suggest.hidden = true;
 }
 
-/* ------------------------------------------------------------ timeline */
-function renderTimeline(data) {
+/* ------------------------------------------------------------ calendar */
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
+  "August", "September", "October", "November", "December"];
+const cal = { y: 0, m: 0, min: null, max: null, events: [] };
+const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+function calendarEvents(data) {
+  const ev = [];
+  for (const g of data.grants) {
+    if (g.rolling) continue;
+    if (g.open_date) ev.push({ date: g.open_date, kind: "open", label: "Opens", g });
+    if (g.close_date) ev.push({ date: g.close_date, kind: "close", label: "Deadline", g });
+    for (const m of g.milestones || []) ev.push({ date: m.date, kind: "milestone", label: m.label, g });
+  }
+  const rank = { close: 0, milestone: 1, open: 2 };
+  return ev.sort((a, b) => a.date.localeCompare(b.date) || rank[a.kind] - rank[b.kind]);
+}
+
+function eventChip(e, long) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = `ev ev-${e.kind}` + (e.g.dates_estimated && e.kind !== "milestone" ? " est" : "") + (e.g.status === "closed" ? " past" : "");
+  const est = e.g.dates_estimated && e.kind !== "milestone" ? " (estimated)" : "";
+  b.title = `${e.label}: ${e.g.title}${est}`;
+  const what = document.createElement("span");
+  what.className = "ev-what";
+  what.textContent = e.label + est;
+  const who = document.createElement("span");
+  who.className = "ev-who";
+  who.textContent = long ? e.g.title : e.g.title.replace(/\s*\([^)]*\)/g, "").replace(/\s+20\d\d$/, "");
+  b.append(what, who);
+  b.addEventListener("click", () => openGrant(e.g.id));
+  return b;
+}
+
+function renderCalendar(data) {
   const today = parseDate(data.today);
-  const start = new Date(today.getFullYear(), today.getMonth() - 3, 1);
-  const end = new Date(today.getFullYear(), today.getMonth() + 10, 1);
-  const span = end - start;
-  const pct = (d) => Math.max(0, Math.min(100, ((d - start) / span) * 100));
+  const first = new Date(cal.y, cal.m, 1);
+  const monthEv = cal.events.filter((e) => e.date.startsWith(isoOf(first).slice(0, 7)));
+  $("#cal-title").textContent = `${MONTH_NAMES[cal.m]} ${cal.y}`;
 
-  const rows = data.grants
-    .filter((g) => g.status !== "rolling" && (g.open_date || g.close_date))
-    .map((g) => {
-      const o = parseDate(g.open_date) || parseDate(g.close_date);
-      let c = parseDate(g.close_date);
-      const openEnded = !c;
-      if (!c) {
-        // Closed with no published close date: draw a short faded stub, not a bar to the edge.
-        c = g.status === "closed" ? new Date(o.getFullYear(), o.getMonth(), o.getDate() + 30) : end;
-      }
-      return { g, o, c, openEnded };
-    })
-    .filter((r) => r.c >= start && r.o < end)
-    .sort((a, b) => a.o - b.o);
+  const ym = cal.y * 12 + cal.m;
+  $("#cal-prev").disabled = cal.min !== null && ym <= cal.min;
+  $("#cal-next").disabled = cal.max !== null && ym >= cal.max;
+  $("#cal-today").disabled = cal.y === today.getFullYear() && cal.m === today.getMonth();
 
-  const grid = document.createElement("div");
-  grid.className = "tl-grid";
-
-  const months = document.createElement("div");
-  months.className = "tl-months";
-  const nMonths = (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth();
-  months.style.gridTemplateColumns = `repeat(${nMonths}, 1fr)`;
-  for (let i = 0; i < nMonths; i++) {
-    const m = new Date(start.getFullYear(), start.getMonth() + i, 1);
-    const s = document.createElement("span");
-    s.textContent = MONTHS[m.getMonth()] + (m.getMonth() === 0 || i === 0 ? ` ${m.getFullYear()}` : "");
-    months.appendChild(s);
+  const grid = $("#cal-grid");
+  grid.replaceChildren();
+  for (const d of DAYS) {
+    const h = document.createElement("div");
+    h.className = "cal-dow"; h.setAttribute("role", "columnheader"); h.textContent = d;
+    grid.appendChild(h);
   }
-  grid.appendChild(months);
-
-  const body = document.createElement("div");
-  body.style.position = "relative";
-  for (const r of rows) {
-    const row = document.createElement("div");
-    row.className = "tl-row";
-    const label = document.createElement("div");
-    label.className = "tl-label";
-    const btn = document.createElement("button");
-    btn.textContent = r.g.title;
-    btn.title = `${r.g.title} (${r.g.funder})`;
-    btn.addEventListener("click", () => openGrant(r.g.id));
-    label.appendChild(btn);
-    const track = document.createElement("div");
-    track.className = "tl-track";
-    const bar = document.createElement("div");
-    bar.className = `tl-bar s-${r.g.status}` + (r.g.dates_estimated ? " est" : "") + (r.openEnded ? " open-ended" : "");
-    const left = pct(r.o);
-    bar.style.left = left + "%";
-    bar.style.width = Math.max(pct(r.c) - left, 0.8) + "%";
-    bar.title = `${r.g.title}: ${fmtDate(r.g.open_date) || "?"} to ${fmtDate(r.g.close_date) || "no close date"}`;
-    track.appendChild(bar);
-    row.append(label, track);
-    body.appendChild(row);
+  const lead = first.getDay();
+  const days = new Date(cal.y, cal.m + 1, 0).getDate();
+  const cells = Math.ceil((lead + days) / 7) * 7;
+  for (let i = 0; i < cells; i++) {
+    const cell = document.createElement("div");
+    cell.className = "cal-day";
+    cell.setAttribute("role", "gridcell");
+    const dayNum = i - lead + 1;
+    if (dayNum < 1 || dayNum > days) { cell.classList.add("out"); grid.appendChild(cell); continue; }
+    const iso = isoOf(new Date(cal.y, cal.m, dayNum));
+    if (iso === data.today) cell.classList.add("today");
+    const n = document.createElement("span");
+    n.className = "cal-num"; n.textContent = dayNum;
+    if (iso === data.today) n.setAttribute("aria-label", `${dayNum}, today`);
+    cell.appendChild(n);
+    const todays = monthEv.filter((e) => e.date === iso);
+    todays.slice(0, 3).forEach((e) => cell.appendChild(eventChip(e, false)));
+    if (todays.length > 3) {
+      const more = document.createElement("span");
+      more.className = "cal-more"; more.textContent = `${todays.length - 3} more below`;
+      cell.appendChild(more);
+    }
+    grid.appendChild(cell);
   }
-  const line = document.createElement("div");
-  line.className = "tl-today";
-  line.style.left = `calc(var(--tl-label) + (100% - var(--tl-label)) * ${pct(today) / 100})`;
-  line.innerHTML = "<span>Today</span>";
-  body.appendChild(line);
-  grid.appendChild(body);
 
-  const legend = document.createElement("div");
-  legend.className = "tl-legend";
-  legend.innerHTML = `
-    <span><i style="background:var(--open)"></i>Open</span>
-    <span><i style="background:var(--tag);box-shadow:inset 0 0 0 2px var(--soon)"></i>Closing within 14 days</span>
-    <span><i style="background:var(--upcoming)"></i>Announced, not open yet</span>
-    <span><i style="background:repeating-linear-gradient(135deg,var(--upcoming) 0 4px,#A9BCCD 4px 8px)"></i>Estimated</span>
-    <span><i style="background:var(--closed);opacity:.55"></i>Closed</span>`;
-
-  const host = $("#timeline");
-  if (!rows.length) {
-    host.textContent = "No dated windows in this period.";
-    return;
+  const list = $("#cal-agenda");
+  list.replaceChildren();
+  if (!monthEv.length) {
+    const li = document.createElement("li");
+    li.className = "agenda-empty";
+    li.textContent = "No openings or deadlines this month. Use Next month to look ahead.";
+    list.appendChild(li);
   }
-  host.replaceChildren(grid, legend);
+  for (const e of monthEv) {
+    const li = document.createElement("li");
+    const d = document.createElement("span");
+    d.className = "agenda-date";
+    const dt = parseDate(e.date);
+    d.textContent = `${DAYS[dt.getDay()]}, ${MONTHS[dt.getMonth()]} ${dt.getDate()}`;
+    li.append(d, eventChip(e, true));
+    list.appendChild(li);
+  }
+  $("#cal-agenda-title").textContent = `In ${MONTH_NAMES[cal.m]}`;
+}
+
+function setupCalendar(data) {
+  cal.events = calendarEvents(data);
+  const today = parseDate(data.today);
+  cal.y = today.getFullYear(); cal.m = today.getMonth();
+  if (cal.events.length) {
+    const toYm = (iso) => { const d = parseDate(iso); return d.getFullYear() * 12 + d.getMonth(); };
+    cal.min = Math.min(toYm(cal.events[0].date), cal.y * 12 + cal.m);
+    cal.max = Math.max(toYm(cal.events.at(-1).date), cal.y * 12 + cal.m);
+  }
+  const step = (n) => { const t = cal.y * 12 + cal.m + n; cal.y = Math.floor(t / 12); cal.m = t % 12; renderCalendar(data); };
+  $("#cal-prev").addEventListener("click", () => step(-1));
+  $("#cal-next").addEventListener("click", () => step(1));
+  $("#cal-today").addEventListener("click", () => { cal.y = today.getFullYear(); cal.m = today.getMonth(); renderCalendar(data); });
+
+  // Subscribe links: a hosted https site can be added to Google Calendar as a live feed.
+  const feed = new URL("grants.ics", location.href);
+  const g = $("#gcal-link");
+  if (feed.protocol === "https:") {
+    g.href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent("webcal://" + feed.host + feed.pathname);
+  } else {
+    g.hidden = true;
+  }
+  renderCalendar(data);
 }
 
 /* ------------------------------------------------------------ list */
@@ -312,13 +351,11 @@ function filtered(data) {
   const tab = TABS.find((t) => t.id === state.tab);
   return data.grants.filter((g) => {
     if (!tab.match(g)) return false;
-    if (state.region === "__national" && g.region !== "National") return false;
-    if (state.region && state.region !== "__national" && g.region !== state.region) return false;
     if (state.fit === "review" && g.tnr_fit !== "review") return false;
     if (state.fit && state.fit !== "review" && !(g.focus || []).includes(state.fit)) return false;
     if (state.amount && !((g.amount_max || g.amount_min || 0) >= state.amount)) return false;
     if (q) {
-      const hay = [g.title, g.funder, g.region, g.notes, g.amount_note, ...(g.criteria || []),
+      const hay = [g.title, g.funder, g.region, g.notes, g.amount_note, g.naws_note, ...(g.criteria || []),
         ...(g.focus || []).map(FIT_LABEL_SHORT)].join(" ").toLowerCase();
       if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
     }
@@ -373,9 +410,11 @@ function renderRow(g) {
   chip.classList.add(`s-${g.status}`);
   $(".count", li).textContent = countdown(g);
 
+  if (g.naws_note) $(".naws", li).textContent = g.naws_note; else $(".naws", li).remove();
   const dl = $(".facts", li);
   fact(dl, "Opens", g.open_date ? fmtDate(g.open_date) + (g.dates_estimated ? " (est.)" : "") : g.rolling ? "Year-round" : "Not announced");
   fact(dl, "Closes", g.close_date ? fmtDate(g.close_date) + (g.dates_estimated ? " (est.)" : "") : g.rolling ? "No deadline" : "Not announced");
+  for (const m of g.milestones || []) fact(dl, m.label, fmtDate(m.date));
   fact(dl, "Award", amt || "Varies");
   fact(dl, "Pays for", (g.focus || []).map((f) => FIT_LABEL_SHORT(f)).join("; "));
   fact(dl, "TNR fit", FIT_LABELS[g.tnr_fit]);
@@ -392,9 +431,9 @@ function renderRow(g) {
   if (notes) $(".notes", li).textContent = notes; else $(".notes", li).remove();
 
   $(".apply", li).href = g.url;
-  const cal = $(".add-cal", li);
-  if (g.status === "closed" || g.status === "rolling" || !(g.open_date || g.close_date)) cal.remove();
-  else cal.addEventListener("click", () => downloadIcs(g));
+  const calBtn = $(".add-cal", li);
+  if (g.status === "closed" || g.status === "rolling" || !(g.open_date || g.close_date)) calBtn.remove();
+  else calBtn.addEventListener("click", () => downloadIcs(g));
   $(".copy-link", li).addEventListener("click", async () => {
     const url = `${location.origin}${location.pathname}#grant=${g.id}`;
     try { await navigator.clipboard.writeText(url); toast("Link copied"); }
@@ -422,7 +461,7 @@ function renderList(data) {
   if (!items.length) {
     const li = document.createElement("li");
     li.className = "empty";
-    const anyFilter = state.q || state.region || state.fit || state.amount;
+    const anyFilter = state.q || state.fit || state.amount;
     li.innerHTML = anyFilter
       ? `<strong>No grants match these filters.</strong><p>Clear the filters to see everything in this tab.</p><button class="btn" type="button">Clear filters</button>`
       : `<strong>Nothing in ${tab.label.toLowerCase()} right now.</strong><p>Check "Opening soon," or subscribe to the deadline calendar to hear when windows open.</p>`;
@@ -433,8 +472,8 @@ function renderList(data) {
 }
 
 function clearFilters() {
-  Object.assign(state, { q: "", region: "", fit: "", amount: 0 });
-  $("#q").value = ""; $("#region").value = ""; $("#fit").value = ""; $("#amount").value = "0";
+  Object.assign(state, { q: "", fit: "", amount: 0 });
+  $("#q").value = ""; $("#fit").value = ""; $("#amount").value = "0";
   syncHash();
   renderList(state.data);
 }
@@ -444,8 +483,8 @@ function openGrant(id) {
   if (!g) return;
   const tab = TABS.find((t) => t.id !== "all" && t.match(g));
   state.tab = tab ? tab.id : "all";
-  Object.assign(state, { q: "", region: "", fit: "", amount: 0 });
-  $("#q").value = ""; $("#region").value = ""; $("#fit").value = ""; $("#amount").value = "0";
+  Object.assign(state, { q: "", fit: "", amount: 0 });
+  $("#q").value = ""; $("#fit").value = ""; $("#amount").value = "0";
   renderTabs(state.data);
   renderList(state.data);
   const li = document.getElementById(`g-${id}`);
@@ -462,7 +501,6 @@ function syncHash() {
   const p = new URLSearchParams();
   if (state.tab !== defaultTab(state.data)) p.set("tab", state.tab);
   if (state.q) p.set("q", state.q);
-  if (state.region) p.set("where", state.region);
   if (state.fit) p.set("fit", state.fit);
   if (state.amount) p.set("min", state.amount);
   const h = p.toString();
@@ -473,7 +511,6 @@ function readHash() {
   if (p.get("grant")) return p.get("grant");
   if (TABS.some((t) => t.id === p.get("tab"))) state.tab = p.get("tab");
   state.q = p.get("q") || "";
-  state.region = p.get("where") || "";
   state.fit = p.get("fit") || "";
   state.amount = Number(p.get("min") || 0);
   return null;
@@ -487,20 +524,13 @@ function defaultTab(data) {
 
 /* ------------------------------------------------------------ boot */
 function setupFilters(data) {
-  const regions = [...new Set(data.grants.map((g) => g.region))].filter((r) => r !== "National").sort();
-  const sel = $("#region");
-  sel.insertAdjacentHTML("beforeend", `<option value="__national">National programs only</option>`);
-  for (const r of regions) {
-    const o = document.createElement("option"); o.value = r; o.textContent = r; sel.appendChild(o);
-  }
-  $("#q").value = state.q; sel.value = state.region; $("#fit").value = state.fit; $("#amount").value = String(state.amount);
+  $("#q").value = state.q; $("#fit").value = state.fit; $("#amount").value = String(state.amount);
 
   let timer;
   $("#q").addEventListener("input", (e) => {
     clearTimeout(timer);
     timer = setTimeout(() => { state.q = e.target.value; syncHash(); renderList(data); }, 120);
   });
-  sel.addEventListener("change", (e) => { state.region = e.target.value; syncHash(); renderList(data); });
   $("#fit").addEventListener("change", (e) => { state.fit = e.target.value; syncHash(); renderList(data); });
   $("#amount").addEventListener("change", (e) => { state.amount = Number(e.target.value); syncHash(); renderList(data); });
 }
@@ -511,7 +541,7 @@ function start(data) {
   const grantId = readHash();
   renderHero(data);
   renderAlerts(data);
-  renderTimeline(data);
+  setupCalendar(data);
   setupFilters(data);
   renderTabs(data);
   renderList(data);
